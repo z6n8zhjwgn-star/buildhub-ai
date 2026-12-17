@@ -1,0 +1,1279 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111417">
+<title>BUILDHUB AI · Generátor staveb v0.5</title>
+<style>:root{color-scheme:dark;--bg:#101215;--panel:#16191d;--line:#2c3036;--muted:#a4aab3;--green:#b1f578;--soft:#253326;--light:#f4f6f7;--field:#1e2227;--header:68px;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px}
+*{box-sizing:border-box}body{margin:0;color:var(--light);background:var(--bg);height:100vh;height:100dvh;overflow:hidden}button,select,input,textarea{font:inherit;color:inherit}button,select,summary,input{cursor:pointer}button,select,.zoom{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:.875rem;line-height:1.2;font-weight:550;padding:0 15px;height:40px;border:1px solid #34393f;background:var(--field);border-radius:9px;white-space:nowrap;transition:background .13s,border-color .13s,color .13s}button:hover,select:hover{background:#292f35;border-color:#485158}button:active{transform:translateY(1px)}button:disabled{opacity:.42;cursor:default}button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--green);outline-offset:2px}button.primary{color:#172210;background:var(--green);border-color:transparent;font-weight:700}button.primary:hover{background:#c9ff9d}
+i{display:inline-flex;align-items:center;justify-content:center}i svg{width:18px;height:18px;flex-shrink:0}h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.03em}h2{font-size:1.2rem}h3,summary{font-size:.92rem;font-weight:650;letter-spacing:-.012em}h3{margin-bottom:13px}small,.tiny,.plain{font-size:.78rem;color:var(--muted);font-weight:500}.row,header,summary,.under{display:flex;align-items:center;justify-content:space-between}.mobile,[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}header{height:var(--header);padding:0 25px;background:#121518;border-bottom:1px solid var(--line);position:relative;z-index:2}.brand,.top-tools,.viewtools,.nav,.guide,.seg,.features button,#mobileTools{display:flex;align-items:center}.brand{gap:11px;font-size:1.18rem;letter-spacing:-.045em;font-weight:850}.brand>svg{width:28px;height:32px}.brand em{font-style:normal;color:var(--green)}.brand small,.gallery small{padding:3px 6px;border-radius:5px;font-size:.75rem;letter-spacing:0;font-weight:550;background:#262a2e;color:#b1b8c0}.top-tools,.viewtools{gap:10px}main{display:grid;grid-template-columns:clamp(298px,24vw,350px) minmax(0,1fr);height:calc(100% - var(--header))}
+aside{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;z-index:1}.scroller{overflow:auto;scrollbar-width:thin;scrollbar-color:#373f46 transparent;padding:19px 22px 10px;flex:auto;overscroll-behavior:contain}.heading{margin-bottom:16px}.heading h2{font-size:1.33rem}.plain,.tiny,.promptBox button{border:0;background:transparent;padding:0;height:26px;gap:5px}.plain:hover,.promptBox button:hover{color:white;background:transparent}.plain i svg,.promptBox i svg{width:15px;height:15px}.promptBox{padding:12px 12px 8px;border:1px solid #353a41;background:#0f1215;border-radius:11px}.promptBox:focus-within{border-color:var(--green)}textarea{background:none;font-size:.9rem;line-height:1.43;display:block;width:100%;height:64px;resize:none;padding:0;border:none;outline:0}textarea::placeholder{color:#9198a1}#apply{font-size:.8rem;color:var(--green)}#apply:hover{color:#ddffc1}.scroller section{padding:19px 0}.scroller section+section,details{border-top:1px solid var(--line)}.styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.styles button{flex-direction:column;height:auto;gap:1px;padding:3px 2px 9px;font-size:.85rem;color:#c3c9ce;border:1px solid #30363c}.styles canvas{display:block;width:100%;height:53px;pointer-events:none}.styles [aria-pressed=true],#gallery [aria-pressed=true],.tool[aria-pressed=true]{border-color:#a6e874;color:var(--green);background:linear-gradient(140deg,#2c3b2b,#1d2821)}.config label,.config .row,.features button,.choice{font-size:.895rem;color:#ced3da}.config label{display:grid;grid-template-columns:62px minmax(0,1fr) 39px;align-items:center;gap:12px;margin:9px 0}.config .row{margin-top:13px}.config output{background:#22262b;line-height:27px;font-size:.875rem;font-weight:550;color:white;border:1px solid #30353b;border-radius:6px;text-align:center;font-variant-numeric:tabular-nums}input[type=range]{appearance:none;display:block;width:100%;height:5px;border-radius:8px;background:linear-gradient(to right,var(--green) var(--val),#373c42 var(--val));margin:0}input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;background:var(--green);border-radius:50%;box-shadow:0 0 0 2px #191c21}input[type=range]::-moz-range-thumb{width:14px;height:14px;border:none;background:var(--green);border-radius:50%}.seg{padding:3px;gap:3px;border:1px solid #32363a;background:#13171b;border-radius:10px}.seg button{border:none;background:none;border-radius:7px;color:var(--muted);height:32px}.seg button:hover{color:white}.seg button[aria-pressed=true]{color:#fff;background:#343a41;box-shadow:0 1px 5px #0002}#floors button{width:43px;height:26px}#floors [aria-pressed=true]{color:var(--green);background:var(--soft)}.features{display:grid;gap:6px}.features button{height:29px;gap:10px;justify-content:start;padding:0;border:0;background:none;font-weight:450}.features i{color:#a7aeb7}.features button span{margin-left:auto;background:#41474f;border-radius:30px;width:33px;height:19px;padding:3px;transition:background .15s}.features button span:after{content:"";display:block;width:13px;height:13px;background:#e8ebee;border-radius:50%;transition:transform .15s}.features button[aria-pressed=true] span{background:var(--green)}.features button[aria-pressed=true] span:after{background:#192616;transform:translateX(14px)}.features button:hover{color:var(--green)}summary{list-style:none;padding:18px 0}summary::-webkit-details-marker{display:none}details[open] summary i{transform:rotate(180deg)}.choice{margin-bottom:10px}.choice select{appearance:none;max-width:62%;font-size:.86rem;height:34px;padding:0 29px 0 10px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='9' viewBox='0 0 12 9'%3E%3Cpath d='M1 2l5 5 5-5' fill='none' stroke='%23d2dbe3' stroke-width='1.5'/%3E%3C/svg%3E");background-position:right 9px center;background-repeat:no-repeat;text-overflow:ellipsis}.submitArea{padding:16px 21px 19px;border-top:1px solid var(--line)}.newVariant{width:100%;height:46px;font-size:.96rem}
+.workspace{display:flex;flex-direction:column;min-height:0;min-width:0}.view{display:flex;flex-direction:column;flex:1;min-height:0;position:relative;background:radial-gradient(ellipse at 50% 45%,#34404a 0,#232a32 42%,#181d23 75%,#15191e)}.mainHeading,.under{position:absolute;z-index:1;left:28px;right:28px;pointer-events:none}.mainHeading{top:24px;align-items:flex-start}.mainHeading .seg,.under button,.under .zoom{pointer-events:auto}.mainHeading h1{font-size:clamp(1.25rem,2vw,1.8rem);font-weight:680;line-height:1.25}.mainHeading p{margin-top:6px;font-size:.875rem;line-height:1.45;color:#bec6cf;font-variant-numeric:tabular-nums}.mainHeading p span+span:before{content:'·';margin:0 9px;color:#93a1ac}#scene{position:absolute;inset:67px 0 58px;min-height:0;mask-image:linear-gradient(transparent,black 5%,black 95%,transparent)}#model{display:block;height:100%;width:100%;touch-action:none;cursor:grab}#model:active{cursor:grabbing}#levelBar{position:absolute;top:82px;align-self:center;z-index:1}#levelBar button{font-size:.8rem;height:26px;padding:0 10px}.under{bottom:18px}.guide{color:#a5afb8;font-size:.82rem;gap:8px}.tool,.zoom button{height:37px;width:37px;padding:0}.zoom,.viewtools>.tool{background:#161b20e6;border-color:#394049}.zoom{gap:0;padding:0;height:37px}.zoom button{border:0;background:none;width:34px;height:34px}.zoom button:hover,.viewtools .tool:hover{color:var(--green);background:#292f35}#scale{width:49px;font-size:.82rem;font-variant-numeric:tabular-nums}.gallery{padding:15px 26px 19px;border-top:1px solid var(--line);background:#14171b}.gallery h2{display:flex;align-items:center;gap:9px;font-size:1.05rem}.nav{gap:6px}.nav button{width:29px;height:29px;border-radius:7px}#gallery{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 33px) / 4);gap:11px;overflow:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding:3px;margin:9px -3px -3px}#gallery::-webkit-scrollbar{display:none}#gallery button{scroll-snap-align:start;height:clamp(91px,12.7vh,137px);padding:0;position:relative;display:block;overflow:hidden;background:radial-gradient(ellipse,#303941,#20252b 86%);border-radius:11px}#gallery canvas{display:block;width:100%;height:100%;padding:0}#gallery button span,#gallery button i{position:absolute;z-index:1;top:7px;left:8px;font-size:.73rem;font-weight:600;letter-spacing:.015em;color:#d5dce1;background:#14181ec9;padding:3px 5px;border-radius:5px}#gallery button i{left:auto;right:7px;display:none;background:var(--green);border-radius:50%;padding:3px;color:#141b11}#gallery button i svg{width:13px;height:13px;stroke-width:3}#gallery button[aria-pressed=true] i{display:flex}#gallery button[aria-pressed=true]{background:radial-gradient(ellipse,#334839,#202923 95%);box-shadow:inset 0 0 0 1px #a6e874}
+dialog{background:var(--panel);color:var(--light);border:1px solid #39414b;padding:21px;border-radius:16px;width:min(440px,93vw);max-height:85dvh}dialog::backdrop,#backdrop{background:#030507a6;backdrop-filter:blur(4px)}dialog p{font-size:.91rem;line-height:1.6;color:#c3c9ce;margin:12px 0}dialog .item{display:flex;gap:11px;align-items:center;border-top:1px solid var(--line);padding:9px 0;font-size:.9rem}.item i{width:17px;height:17px;border-radius:3px;box-shadow:inset -3px -4px 0 #0002}.item b{margin-left:auto;font-variant-numeric:tabular-nums}#toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);border:1px solid #46514b;background:#222c26;color:#edffe4;box-shadow:0 8px 26px #0005;font-size:.9rem;padding:13px 18px;border-radius:10px;z-index:8;width:max-content;max-width:90%;pointer-events:none}#backdrop{display:none}
+@media(min-width:781px) and (max-height:850px){:root{--header:58px}.scroller{padding-top:12px}.scroller section{padding:13px 0}.heading{margin-bottom:9px}.styles canvas{height:43px}.config label{margin:6px 0}.config .row{margin-top:8px}.features{gap:3px}.submitArea{padding:10px 20px 14px}h3{margin-bottom:8px}summary{padding:14px 0}.promptBox textarea{height:46px}.gallery{padding-top:10px;padding-bottom:14px}.mainHeading{top:16px}.under{bottom:13px}#levelBar{top:70px}}
+@media(max-width:1050px){.mainHeading,.under{left:18px;right:18px}.guide span{display:none}.gallery{padding-left:16px;padding-right:16px}#gallery{grid-auto-columns:calc((100% - 22px) / 3)}#views button{padding:0 10px}.mainHeading p{font-size:.8rem}.mainHeading p span+span:before{margin:0 6px}}
+@media(max-width:780px){:root{--header:59px}.mobile{display:flex!important}main{display:block}.workspace{height:100%}header{padding:0 13px}.brand{gap:7px;font-size:1.04rem}.brand svg{width:24px}.brand small{display:none}.top-tools{gap:6px}.top-tools button{height:36px;font-size:.81rem;padding:0 10px;gap:6px}#openList span{display:none}#panel{display:none;position:fixed;inset:0 auto 0 0;z-index:5;width:min(94vw,372px)}body.editing #panel{display:flex}body.editing #backdrop{display:block;position:fixed;inset:0;z-index:4}.heading #reset{margin-left:auto;margin-right:18px}#mobileTools{padding:11px 15px calc(11px + env(safe-area-inset-bottom));gap:10px;border-top:1px solid var(--line)}#mobileTools button{height:43px;font-size:.9rem}#openPanel{min-width:34%}.mainHeading{top:16px;left:15px;right:15px;align-items:start}.mainHeading p{position:absolute;top:32px;left:0;white-space:nowrap;margin:0;font-size:.8rem}.mainHeading h1{font-size:1.15rem;line-height:30px}#views button{height:27px;font-size:.78rem;padding:0 9px}#views i{display:none}#scene{inset:63px 0 52px}.under{bottom:12px;left:15px;right:15px}.guide{display:none}.viewtools{justify-content:center;width:100%}#levelBar{top:67px}.gallery{padding:11px 15px 13px}.gallery h2{font-size:1rem}#gallery{gap:8px;margin-top:6px;grid-auto-columns:calc((100% - 16px) / 3)}#gallery button{height:clamp(76px,11.8vh,115px)}#gallery button span{font-size:.65rem;top:4px;left:4px}#gallery button i{top:4px;right:4px}#toast{bottom:85px}}
+@media(max-width:450px){#gallery{grid-auto-columns:37%}.styles canvas{height:56px}.mainHeading h1{font-size:1.05rem}.mainHeading p{font-size:.76rem}#views{gap:0}#views button{padding:0 7px}}
+@media(max-height:570px) and (orientation:landscape){:root{--header:48px}.gallery{display:none}#scene{inset:40px 0 35px}.mainHeading{top:7px}.mainHeading h1{font-size:1rem}.mainHeading p{font-size:.72rem;top:24px}.under{bottom:7px}#mobileTools{padding:5px 12px}#mobileTools button{height:34px}#levelBar{top:47px}#levelBar button{height:23px}}
+
+#families{width:100%;margin-bottom:10px;background:#0f1215}
+#families button{flex:1;justify-content:center;height:31px;padding:0 6px;font-size:.86rem}
+#families [aria-pressed=true]{color:var(--green);background:#283528}
+#families button svg{width:16px;height:16px}
+.styles button span{display:flex;align-items:center;height:31px;font-size:.83rem;line-height:1.13;font-weight:600}
+.styles button{padding-bottom:7px;min-height:84px}
+.styles button:hover{border-color:#779363}
+.styles canvas{height:56px}
+#floorName{font-size:.865rem}
+.item b{text-align:right}.item b small{display:block;color:#9daab3;font-size:.73rem;margin-top:3px}
+#dialog .item{padding:7px 0}
+#prompt{height:47px}
+@media(min-width:781px) and (max-height:910px){
+ .scroller section{padding:12px 0}.styles canvas{height:43px}.scroller{padding:12px 19px 9px}.heading{margin-bottom:10px}
+ .features{gap:3px}.config .row{margin-top:7px}.config label{margin:6px 0}.config h3,.features h3{margin-bottom:8px}summary{padding:12px 0}
+}
+@media(max-width:780px){
+ #prompt{font-size:16px;height:64px}.styles button span{font-size:.85rem}
+}
+@media(max-width:355px){.mainHeading h1{font-size: .88rem}.brand{font-size:.86rem}.brand>svg{width:20px}.top-tools button{padding:0 7px}}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 34 36" aria-hidden="true"><path fill="#bcfb79" d="M17 0 33 8.5 17 17 1 8.5Z"/><path fill="#89cb4d" d="M0 10.5 16 19v17L0 27.5Z"/><path fill="#a8ee63" d="M18 19 34 10.5v17L18 36Z"/><path fill="#141a18" d="m8 14.7 4 2.2V23l-4-2.2ZM22 23v-6l4-2.3v6.2Z"/></svg><span>BUILDHUB <em>AI</em></span><small>v0.5</small></div>
+ <div class="top-tools"><button id="openList" aria-label="Seznam bloků"><i data-icon="blocks"></i><span>Seznam bloků</span></button><button id="export" class="primary"><i data-icon="download"></i>Export .schem</button></div>
+</header>
+<main>
+ <div id="backdrop"></div>
+ <aside id="panel" aria-label="Nastavení stavby">
+  <div class="scroller">
+   <div class="row heading"><h2>Generátor</h2><button class="plain" id="reset" title="Obnovit výchozí nastavení" aria-label="Obnovit výchozí nastavení"><i data-icon="reset"></i>Reset</button><button aria-label="Zavřít nastavení" class="tool mobile" id="closePanel"><i data-icon="close"></i></button></div>
+   <div class="promptBox"><label class="sr" for="prompt">Textové zadání</label><textarea id="prompt" placeholder="Třeba hrad 39 × 37, tři podlaží, s příkopem a prapory…" maxlength="400" rows="3"></textarea><div class="row"><button id="help" class="tiny" title="Co umí textové zadání?"><i data-icon="help"></i> CZ / EN</button><button id="apply" title="Použít zadání"><i data-icon="wand"></i>Použít zadání</button></div></div>
+   <section>
+    <div id="families" class="seg" role="group" aria-label="Kategorie"><button data-family="new"><i data-icon="castle"></i>Survival</button><button data-family="old"><i data-icon="house"></i>Klasika</button></div>
+    <div class="styles" id="styles"><button data-style="starter" title="Starter Base"><canvas></canvas><span>Starter<br>Base</span></button><button data-style="survival" title="Survival House"><canvas></canvas><span>Survival<br>House</span></button><button data-style="castle" title="Hrad"><canvas></canvas><span>Hrad</span></button><button data-style="modern" title="Moderní vila"><canvas></canvas>Vila</button><button data-style="cabin" title="Horská chata"><canvas></canvas>Chata</button><button data-style="box" title="Minimalistický dům"><canvas></canvas>Minimal</button></div>
+   </section>
+   <section class="config">
+    <h3>Rozměry pozemku</h3>
+    <label for="w">Šířka<input type="range" min="17" max="39" id="w"><output for="w" id="wVal"></output></label>
+    <label for="d">Hloubka<input type="range" min="17" max="35" id="d"><output for="d" id="dVal"></output></label>
+    <div class="row"><span id="floorName">Podlaží</span><div class="seg" id="floors" role="group" aria-label="Počet podlaží"><button data-f="1">1</button><button data-f="2">2</button><button data-f="3">3</button></div></div>
+   </section>
+   <section>
+    <h3>Doplňky</h3>
+    <div class="features">
+     <button id="porch"><i data-icon="balcony"></i>Zápraží<span></span></button>
+     <button id="chimney"><i data-icon="smoke"></i>Komín<span></span></button>
+     <button id="farm"><i data-icon="leaf"></i>Políčko<span></span></button>
+     <button id="moat"><i data-icon="water"></i>Příkop s mostem<span></span></button>
+     <button id="flags"><i data-icon="flag"></i>Prapory<span></span></button>
+     <button id="turrets"><i data-icon="castle"></i>Špičaté věže<span></span></button>
+     <button id="pool"><i data-icon="water"></i>Bazén<span></span></button>
+     <button id="garage"><i data-icon="garage"></i>Garáž<span></span></button>
+     <button id="balcony"><i data-icon="balcony"></i>Balkon<span></span></button>
+    </div>
+   </section>
+   <details id="finish">
+    <summary>Materiály a střecha<i data-icon="chevron"></i></summary>
+    <div id="choices"></div>
+   </details>
+  </div>
+  <div class="submitArea"><button class="primary newVariant"><i data-icon="shuffle"></i>Další varianta</button></div>
+ </aside>
+ <div class="workspace">
+  <div class="view">
+   <div class="row mainHeading">
+    <div><h1 id="title"></h1><p id="stats"></p></div>
+    <div class="seg" id="views"><button data-view="3d"><i data-icon="cube"></i>3D</button><button data-view="plan"><i data-icon="plan"></i>Půdorys</button></div>
+   </div>
+   <div id="scene"><canvas id="model" tabindex="0" aria-label="3D náhled stavby. Šipkami lze měnit pohled, klávesami plus a minus velikost."></canvas></div>
+   <div id="levelBar" hidden><div class="seg" id="levels"></div></div>
+   <div class="under">
+    <div class="guide"><i data-icon="move"></i><span id="hint">Tažením otáčej, kolečkem přibližuj</span></div>
+    <div class="viewtools">
+     <button class="tool" id="wire" aria-label="Zobrazit hrany bloků" title="Hrany bloků"><i data-icon="grid"></i></button>
+     <div class="zoom"><button class="tool" id="minus" aria-label="Oddálit"><i data-icon="minus"></i></button><button id="scale" title="Vrátit velikost na 100 %">100 %</button><button class="tool" id="plus" aria-label="Přiblížit"><i data-icon="plus"></i></button></div>
+     <button class="tool" id="home" title="Výchozí pohled" aria-label="Výchozí pohled"><i data-icon="fit"></i></button>
+    </div>
+   </div>
+  </div>
+  <section class="gallery">
+   <div class="row"><h2>Varianty <small id="count"></small></h2><div class="nav"><button id="previous" class="tool" aria-label="Předchozí varianty"><i data-icon="left"></i></button><button class="tool" id="next" aria-label="Další varianty"><i data-icon="right"></i></button></div></div>
+   <div id="gallery"></div>
+  </section>
+  <div id="mobileTools" class="mobile"><button id="openPanel"><i data-icon="options"></i>Upravit</button><button class="newVariant primary"><i data-icon="shuffle"></i>Další varianta</button></div>
+ </div>
+</main>
+<dialog id="dialog"><div class="row"><h2 id="modalTitle"></h2><button id="dismiss" class="tool" aria-label="Zavřít"><i data-icon="close"></i></button></div><div id="modalContent"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>// Geometrie, náhled i export vycházejí ze stejného seznamu bloků.
+const materials={};
+function define(k,id,label,c,texture='plain'){
+  materials[k]={k,id:'minecraft:'+id,label,c,texture};
+}
+define('grass','grass_block','Travnatý blok',0x80b652,'grass');
+define('wall','white_concrete','Bílý beton',0xf3f3eb);
+define('quartz','quartz_block','Křemen',0xe8dfce);
+define('stone','smooth_stone','Hladký kámen',0xacb1b1);
+define('stonebrick','stone_bricks','Kamenné cihly',0x8c9395,'brick');
+define('gray','gray_concrete','Šedý beton',0x49515e);
+define('black','black_concrete','Černý beton',0x292d38);
+define('slate','deepslate_tiles','Břidlicové dlaždice',0x454451,'brick');
+define('oak','oak_planks','Dubová prkna',0xcd9254,'plank');
+define('spruce','spruce_planks','Smrková prkna',0x9c6639,'plank');
+define('darkoak','dark_oak_planks','Tmavý dub',0x673f29,'plank');
+define('wood','stripped_spruce_log','Odkorněný smrk',0xb06736,'log');
+define('darkwood','stripped_dark_oak_log','Odkorněný tmavý dub',0x6a432f,'log');
+define('glass','light_blue_stained_glass','Světle modré sklo',0x669fb3,'glass');
+define('window','cyan_stained_glass','Tyrkysové sklo',0x427486,'glass');
+define('water','water[level=0]','Voda',0x36c8dd,'water');
+define('hedge','oak_leaves[persistent=true]','Dubové listí',0x518537,'leaf');
+define('leaf','birch_leaves[persistent=true]','Březové listí',0x80ad3f,'leaf');
+define('pine','spruce_leaves[persistent=true]','Smrkové jehličí',0x326b4b,'leaf');
+define('lamp','ochre_froglight','Okrové žabí světlo',0xffca71,'light');
+define('steps','oak_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]','Dubové schody',0xb37649,'plank');
+for(const half of ['lower','upper']) define(half,'dark_oak_door[facing=north,half='+half+',hinge=left,open=false,powered=false]','Dveře z tmavého dubu',0x76452b,'door');
+const defaults={
+ modern:{wall:'wall',roof:'black',floor:'oak'},
+ cabin:{wall:'spruce',roof:'slate',floor:'spruce'},
+ box:{wall:'stone',roof:'gray',floor:'darkoak'}
+};
+const titles={modern:'Moderní vila',cabin:'Horská chata',box:'Minimalistický dům'};
+const layouts=['Dům do L','Dvě křídla','Dům do T','Stupňovitý dům','Boční trakt','Dům do U'];
+const initial={style:'modern',...defaults.modern,w:27,d:24,f:2,pool:true,garage:false,balcony:true,roofType:'auto',text:''};
+const clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
+function randomizer(s){
+  return n=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return Math.floor((s/4294967296)*n)};
+}
+// Souřadnice jsou v blocích. Čelní stěny míří k +Z.
+function buildingPlan(p){
+  if(isSurvival(p.style))return survivalPlan(p);
+  const rand=randomizer(p.seed), X=p.garage?7:2,Z=2;
+  const w=p.w-X-2,d=p.d-Z-(p.pool?6:4),kind=p.kind;
+  const setback=2+rand(Math.max(1,Math.min(d-7,Math.ceil(d*.32))));
+  const A=clamp(Math.round(w*(.32+.01*rand(28))),3,w-3);
+  const B=clamp(Math.round(w*(.18+.01*rand(18))),2,Math.floor((w-2)/2));
+  const C=clamp(Math.round(w*(.18+.01*rand(18))),2,Math.floor((w-2)/2));
+  const short=Math.max(1,Math.round(setback*.52));
+  const first=Array.from({length:w},(_,x)=>{
+    switch(kind){
+      case 0:return x<A ? d-setback:d;
+      case 1:return x<B ? d:x>=w-C ? d-short:d-setback;
+      case 2:return x<B||x>=w-C ? d-setback:d;
+      case 3:return x<B ? d-setback:x>=w-C ? d:d-short;
+      case 4:return x<A ? d:d-setback;
+      default:return x<B||x>=w-C ? d:d-setback;
+    }
+  });
+  const sequence=[first],side=rand(2),pace=rand(3);
+  for(let f=1;f<p.f;f++){
+    const prev=sequence[f-1];
+    const offset=2+rand(1+Math.floor(w/4));
+    let r=side?Math.min(w-8,offset):0;
+    if(p.style==='cabin')r=0;
+    // Schodiště zůstává pokaždé uvnitř společného jádra.
+    if(!side&&p.style!=='cabin')r=rand(Math.max(1,Math.floor((w-7)*.4)));
+    const newWidth=Math.min(prev.length,w-r);
+    const setbackTop=p.balcony&&f===p.f-1?2:rand(3);
+    const line=prev.slice(0,newWidth).map((a,i)=>{
+      const cut=pace===0?i<newWidth*.5:pace===1?i>newWidth*.52:true;
+      return Math.max(5,a-(cut?1+randConstant(f,p.seed,3):0)-(i<Math.ceil(w*.62)||p.style==='box'?setbackTop:0));
+    });
+    if(p.style==='cabin')for(let x=0;x<line.length;x++)line[x]=Math.max(5,prev[x]-(p.balcony&&f===p.f-1?2:0));
+    sequence.push(line);
+  }
+  return {X,Z,w,d,sequence,rand,stamp:JSON.stringify(first)};
+}
+function randConstant(f,seed,n){return ((seed>>>f)%n)}
+function createModel(p){
+  if(isSurvival(p.style))return generateSurvival(p);
+  const plan=buildingPlan(p),{X,Z,w,d,sequence:lines,rand}=plan;
+  const W=p.w,D=p.d,F=p.f,blocks=new Map(),index=(x,y,z)=>x+z*W+y*W*D;
+  function put(x,y,z,k){
+    if(x>=0&&x<W&&z>=0&&z<D&&y>=0)blocks.set(index(x,y,z),k);
+  }
+  function at(x,y,z){return x>=0&&z>=0&&x<W&&z<D&&y>=0?blocks.get(index(x,y,z)):undefined}
+  function box(a,b,c,h,j,l,k){for(let y=b;y<=j;y++)for(let z=c;z<=l;z++)for(let x=a;x<=h;x++)put(x,y,z,k)}
+  const cabin=p.style==='cabin',minimal=p.style==='box',wall=p.wall,roof=p.roof;
+  const glazing=cabin?'glass':'window',wood=cabin?'darkwood':'wood',post=minimal?roof:wood;
+  const pitch=p.roofType==='gable'||(p.roofType==='auto'&&cabin);
+  const period=cabin?4+rand(2):minimal?6+rand(4):4+rand(4),rhythm=rand(period);
+  const accent=rand(3),porch=rand(2),backColor=minimal?'stone':p.floor;
+  const front=(a,x)=>Z+(a[x]||0)-1;
+  const inside=(a,x,z)=>x>=0&&x<a.length&&z>=0&&z<a[x];
+  function edge(a,x,z){return !inside(a,x-1,z)||!inside(a,x+1,z)||z===0||z===a[x]-1}
+  function doorPos(a,max,preferred){
+    let best=1,score=1e6;
+    for(let i=1;i<=a.length-2;i++){
+      const n=(i>max?32:0)+(Math.min(a[i-1],a[i+1])<a[i]-1?200:0)+(a[i+1]!==a[i]?8:0)+(a[i-1]!==a[i]?8:0)+Math.abs(i-preferred);
+      if(n<score){score=n;best=i}
+    }return best;
+  }
+  const door=Math.min(doorPos(lines[0],Math.max(2,Math.floor(w*.4)),Math.floor(w*.26)),w-5),entry=X+door;
+  box(0,0,0,W-1,0,D-1,'grass');
+  const deck=Z+d,poolStart=Math.max(entry+2,W-Math.min(13,Math.floor(W*.53)));
+  // Zápraží, cesta a uzavřená vana se skutečným dnem.
+  box(entry-1,1,front(lines[0],door)+1,entry+1,1,D-1,'stone');
+  if(p.pool){
+    box(poolStart-1,1,deck-1,W-2,1,D-1,p.floor);
+    box(poolStart,1,deck,W-2,1,D-1,'quartz');
+    box(poolStart+1,0,deck+1,W-3,0,D-2,'quartz');
+    box(poolStart+1,1,deck+1,W-3,1,D-2,'water');
+  }
+  function pad(line,y,mat,extra){
+    for(let x=0;x<line.length;x++)box(X+x-extra,y,Z-extra,X+x+extra,y,front(line,x)+extra,mat);
+  }
+  function placeDoor(x,y,z){
+    put(x,y,z,'lower');put(x,y+1,z,'upper');
+  }
+  for(let f=0;f<F;f++){
+    const a=lines[f],y=1+f*5,last=f===F-1;
+    const balcony=f>0&&last&&p.balcony;
+    const dx=f===0?door:doorPos(a,Math.floor(a.length*.52),Math.floor(a.length*.32));
+    const dz=front(a,dx),bx=X+dx;
+    pad(a,y,p.floor,0);
+    for(let x=0;x<a.length;x++)for(let z=0;z<a[x];z++){
+      if(!edge(a,x,z))continue;
+      const frontFace=z===a[x]-1,across=frontFace||z===0;
+      const corner=across&&(!inside(a,x-1,z)||!inside(a,x+1,z));
+      const i=across?x:z,j=(i+rhythm+f)%period;
+      const fin=across&&frontFace&&((x>=a.length-3-accent&&x<a.length-1-accent)||(x===dx+1&&f===0));
+      const glass=!corner&&!fin&&(cabin?j===1||j===2:minimal?j>1:j!==0);
+      const xx=X+x,zz=Z+z;
+      put(xx,y,zz,cabin?'stonebrick':wall);
+      for(let v=1;v<=4;v++){
+        let mat=wall;
+        if(corner)mat=cabin?wood:minimal?roof:wall;
+        else if(fin)mat=post;
+        else if(glass&&v<=3&&(v>1||(!cabin&&!minimal)))mat=glazing;
+        else if(cabin&&v===1&&f===0)mat='stonebrick';
+        else if(v===4&&!cabin)mat=minimal?roof:wall;
+        if(!corner&&v===3&&!glass&&!fin&&j===0&&frontFace&&x%2===0)mat='lamp';
+        put(xx,y+v,zz,mat);
+      }
+    }
+    // Příčky mají dva bloky široký průchod. Zadní chodba zůstává volná.
+    const corridor=Math.min(...a)-1,split=Math.max(7,Math.floor(a.length*(.48+(p.seed%4)*.045)));
+    if(a.length>=12&&corridor>=6){
+      const lining=cabin?'oak':'quartz';
+      const depth=Math.min(corridor-2,4+((p.seed>>>3)%4));
+      for(let j=1;j<=depth;j++)for(let v=1;v<=4;v++){
+        if((j===2||j===3)&&v<4)continue;
+        put(X+split,y+v,Z+j,v===3&&j===1?'lamp':lining);
+      }
+      const gap=split+Math.max(1,Math.floor((a.length-split-1)*.5));
+      for(let i=split+1;i<a.length-1;i++)for(let v=1;v<=4;v++){
+        if((i===gap||i===gap+1)&&v<4)continue;
+        if(!edge(a,i,depth))put(X+i,y+v,Z+depth,lining);
+      }
+      if(f>0&&depth>=5){
+        for(let i=1;i<split;i++)for(let v=1;v<=4;v++){
+          if((i===3||i===4)&&v<4)continue;
+          if(!edge(a,i,depth))put(X+i,y+v,Z+depth,lining);
+        }
+      }
+    }
+    const slab=last?roof:cabin?'darkoak':wall;
+    pad(a,y+5,slab,1);
+    if(!last||!pitch){
+      // A contrasting fascia makes each floor readable in the preview.
+      for(let x=0;x<a.length;x++)for(let z=0;z<a[x];z++)if(edge(a,x,z)){
+        if(!cabin&&!minimal&&z===a[x]-1&&x%period!==0)put(X+x,y+4,Z+z,roof);
+      }
+    }
+    if(f===0||balcony){
+      placeDoor(bx,y+1,dz);
+      if(f===0){
+        box(bx-1,y+4,dz+1,bx+1,y+4,dz+2,porch?roof:wood);
+        put(bx-1,y+3,dz+1,'lamp');
+        if(!p.pool||bx+1<poolStart)put(bx+1,y+1,dz+1,'hedge');
+      }
+    }
+    if(balcony){
+      let left=dx,right=dx;
+      while(left>0&&a[left-1]===a[dx]&&dx-left<4)left--;
+      while(right<a.length-1&&a[right+1]===a[dx]&&right-dx<5)right++;
+      const xa=X+left,xb=X+right,end=Math.min(D-1,dz+3);
+      box(xa,y,dz+1,xb,y,end,backColor);
+      box(xa,y+1,end,xb,y+1,end,cabin?wood:'glass');
+      for(const x of [xa,xb])if(x!==bx)box(x,y+1,dz+1,x,y+1,end-1,cabin?wood:'glass');
+    }
+    // Reliéf fasády a truhlíky ve výklencích.
+    if(!f)for(let i=0;i<a.length;i++){
+      const x=X+i,z=front(a,i)+1;
+      if(Math.abs(x-entry)<2||z>=deck||at(x,1,z))continue;
+      if((i+accent)%7<4){put(x,1,z,'spruce');put(x,2,z,'hedge')}
+    }
+  }
+  // Pevné stupně s volným průchodem do dalšího podlaží.
+  for(let f=0;f<F-1;f++){
+    const y=1+5*f,z=Z+2;
+    for(let i=1;i<=5;i++){
+      if(i>=3)blocks.delete(index(X+i,y+5,z));
+      put(X+i,y+i,z,'steps');
+    }
+  }
+  const top=lines.at(-1),Y=1+F*5,L=top.length;
+  if(pitch){
+    const high=Math.ceil(L/2),step=L>13?2:1;
+    for(let i=-1;i<=L;i++){
+      const x=X+i,rise=Math.floor(Math.min(i+1,L-i)/step),y=Y+rise;
+      const depth=top[clamp(i,0,L-1)];
+      if(i>=0&&i<L){
+        box(x,Y+1,Z,x,y-1,Z+depth-1,cabin?'spruce':wall);
+        if(rise>2&&Math.abs(i-high)<3)box(x,Y+1,Z+depth-1,x,y-2,Z+depth-1,glazing);
+      }
+      box(x,y,Z-1,x,y,Z+depth,roof);
+    }
+    const cx=X+Math.floor(L*.32);
+    box(cx,Y,Z+2,cx+1,Y+Math.floor((cx-X+2)/step)+2,Z+3,'stonebrick');
+    box(cx,Y+Math.floor((cx-X+2)/step)+3,Z+2,cx+1,Y+Math.floor((cx-X+2)/step)+3,Z+3,'gray');
+  }else{
+    const feature=rand(3),a=X+Math.floor(L*.22),b=Math.min(X+L-2,a+Math.max(3,Math.floor(L*.42)));
+    const z=Z+1,end=Z+Math.min(...top.slice(a-X,b-X+1))-2;
+    if(feature!==2){
+      box(a,Y+1,z,b,Y+1,Math.min(z+4,end),minimal?'black':'gray');
+      box(a+1,Y+1,z+1,b-1,Y+1,Math.min(z+4,end)-1,feature?'window':'glass');
+    }else{
+      box(a,Y+1,z,b,Y+1,z+1,'spruce');box(a,Y+2,z,b,Y+2,z+1,'hedge');
+    }
+    if(L>12&&p.style==='modern'){
+      const x=X+L-4;box(x,Y+1,Z+2,x+1,Y+2,Z+3,wall);box(x,Y+3,Z+2,x+1,Y+3,Z+3,'gray');
+    }
+  }
+  if(p.garage){
+    const last=Z+Math.max(6,lines[0][0]-2);
+    box(1,1,Z,6,1,D-1,'stone');
+    box(1,2,Z,6,5,Z,wall);box(1,2,Z,1,5,last,wall);box(6,2,Z,6,5,last,wall);
+    box(2,5,last,5,5,last,wood);box(1,6,Z,6,6,last+1,roof);
+    put(1,4,last,'lamp');put(6,4,last,'lamp');
+  }
+  // Rostliny jsou součástí souboru .schem. Zahrada nezasahuje do dveří ani do bazénu.
+  function empty(x,y,z,k){if(!at(x,y,z))put(x,y,z,k)}
+  function tree(cx,cz,high,conifer){
+    box(cx,1,cz,cx,high-1,cz,'darkwood');
+    for(let v=0;v<=3;v++){
+      const R=conifer?[2,1,1,0][v]:[1,2,2,1][v];
+      for(let x=-R;x<=R;x++)for(let z=-R;z<=R;z++){
+        if(Math.abs(x)+Math.abs(z)>R+1||Math.abs(x)+Math.abs(z)===R+1&&rand(3)===0)continue;
+        if(cx+x>=X-1&&cz+z<deck+1)continue;
+        empty(cx+x,high-3+v,cz+z,conifer?'pine':v===0?'hedge':'leaf');
+      }
+    }
+  }
+  if(!p.garage&&entry>=4)tree(1,D-4,6+rand(2),cabin);
+  if(!p.pool)tree(W-2,D-3,6+rand(2),cabin);
+  for(let z=1;z<D-2;z++){
+    if(z<deck-1||!p.pool)empty(W-1,1,z,'hedge');
+    if(z<deck-2)empty(0,1,z,'hedge');
+  }
+  for(let x=0;x<W;x++)if(Math.abs(x-entry)>1&&(!p.garage||x>6)&&x<poolStart-1)empty(x,1,D-1,'hedge');
+  if(entry>2&&!p.garage)put(entry-2,1,D-2,'lamp');
+  if(!p.pool&&entry+4<W-3)box(entry+2,1,deck,W-4,1,D-2,p.floor);
+  let H=0;const counts=new Map();
+  for(const [idx,k] of blocks){
+    H=Math.max(H,1+Math.floor(idx/(W*D)));
+    if(k==='upper')continue;
+    counts.set(k,(counts.get(k)||0)+1);
+  }
+  return {p,W,D,H,blocks,at,counts,plan,entry};
+}
+
+// Předvolby a bloky pro survival. Každý styl má vlastní stavební plán.
+define('cobble','cobblestone','Dlažební kámen',0x85878a,'brick');
+define('basalt','polished_andesite','Leštěný andezit',0x737882,'brick');
+define('moss','mossy_stone_bricks','Mechové kamenné cihly',0x76836a,'brick');
+define('chalk','calcite','Kalcit',0xe8e4da,'brick');
+define('clay','white_terracotta','Bílá terakota',0xe2c3a6);
+define('oaklog','oak_log','Dubový kmen',0x845431,'log');
+define('beam','spruce_log','Smrkový kmen',0x563728,'log');
+define('blue','blue_terracotta','Modrá terakota',0x344473);
+define('teal','dark_prismarine','Tmavý prismarin',0x276863,'brick');
+define('brick','bricks','Cihly',0xa35036,'brick');
+define('crimson','red_wool','Červená vlna',0xd52f37);
+define('royal','blue_wool','Modrá vlna',0x385ddf);
+define('violet','purple_wool','Fialová vlna',0x973dc7);
+define('gold','yellow_wool','Žlutá vlna',0xffb837);
+define('glow','glowstone','Světlit',0xffb34d,'light');
+define('pane','glass','Sklo',0x90c2cd,'glass');
+define('slit','black_stained_glass','Černé sklo',0x292d38,'glass');
+define('trail','coarse_dirt','Hrubá hlína',0xa87a4c);
+define('soil','farmland[moisture=7]','Orná půda',0x63442e);
+define('wheat','wheat[age=7]','Pšenice',0xe9b74e,'crop');
+define('hay','hay_block','Balík sena',0xd99f31,'plank');
+define('ladder','ladder[facing=south,waterlogged=false]','Žebřík',0xd49850,'rung');
+define('ladderN','ladder[facing=north,waterlogged=false]','Žebřík',0xd49850,'rung');
+for(const half of ['lower','upper'])define('door'+half,'oak_door[facing=north,half='+half+',hinge=left,open=false,powered=false]','Dubové dveře',0xa4612a,'door');
+const survival={
+ starter:{title:'Starter Base',w:17,d:17,f:1,wall:'oak',floor:'oak',roof:'spruce',limits:[15,27,15,25,2],
+  features:[['porch','Zápraží','balcony'],['chimney','Komín','smoke'],['farm','Políčko','leaf']]},
+ survival:{title:'Survival House',w:29,d:27,f:2,wall:'clay',floor:'spruce',roof:'slate',limits:[23,41,21,37,3],
+  features:[['balcony','Balkon','balcony'],['chimney','Komín','smoke'],['farm','Políčko','leaf']]},
+ castle:{title:'Hrad',w:39,d:37,f:3,wall:'stonebrick',floor:'spruce',roof:'blue',limits:[29,47,29,45,3],
+  features:[['moat','Příkop s mostem','water'],['flags','Prapory','flag'],['turrets','Špičaté věže','castle']]}
+};
+for(const [k,item] of Object.entries(survival))titles[k]=item.title;
+const isSurvival=s=>Object.hasOwn(survival,s);
+const limitsFor=s=>survival[s]?.limits||[17,39,17,35,3];
+const namesByStyle={
+ starter:['Lesní srub','Dlouhá chýše','Malá usedlost','Domek pod štítem','Lovecká chata','Dubový dům'],
+ survival:['Levý štít','Pravé křídlo','Středový trakt','Dlouhý dvůr','Boční štít','Široký dům'],
+ castle:['Královský hrad','Strážní hrad','Horská tvrz','Vodní pevnost','Severní hrad','Hraniční pevnost']
+};
+function layoutName(p){return (namesByStyle[p.style]||layouts)[p.kind]}
+function preset(style){
+  const cfg=survival[style];
+  if(!cfg)return {...initial,style,...defaults[style]};
+  const {w,d,f,wall,floor,roof}=cfg;
+  return {...initial,style,w,d,f,wall,floor,roof,garage:false,pool:false,balcony:style==='survival',
+    porch:true,farm:style==='survival',chimney:style==='survival',moat:true,turrets:true,flags:true,flagColor:'crimson'};
+}
+function fit(p){
+  const [w,W,d,D,F]=limitsFor(p.style);
+  return {...p,w:clamp(p.w,w,W),d:clamp(p.d,d,D),f:clamp(p.f,1,F)};
+}
+function survivalPlan(p){
+  const {w:W,d:D,kind:k,style}=p,rand=randomizer(p.seed);
+  if(style==='castle'){
+    const r=W>=35&&D>=35?3:2,c=r+4;
+    const space=W-2*(c+r+1),len=D-2*(c+r+1);
+    const wide=clamp(9+2*rand(4)+(k===5?2:0),9,Math.min(space,17));
+    const deep=clamp(7+rand(5)+(k===3?2:0),7,Math.max(7,len-1));
+    const X=Math.floor((W-wide)/2)+clamp((k%3-1)*Math.floor((space-wide)/2),-2,2);
+    // Vpředu zůstává mezi opěráky a věžemi souvislá pěší cesta.
+    const lastZ=D-c-r-3-deep;
+    const Z=c+2+rand(Math.max(1,Math.min(4,lastZ-(c+2)+1)));
+    const mid=Math.floor(W/2)+(k===1?-1:k===4?1:0);
+    const heights=[11+rand(2),11+rand(2),10+rand(2),10+rand(2)];
+    const cap=[true,true,k===2||k===4,k===2||k===1];
+    return {X,Z,r,c,wide,deep,mid,heights,cap,stamp:'c'+[W,D,X,Z,wide,deep,mid].join('/')};
+  }
+  const starter=style==='starter';
+  const ww=starter?clamp(Math.min(13,W-5)-rand(3)+(k===5?1:0),8,13):W-5-rand(4);
+  const dd=starter?clamp(Math.min(13,D-7)-rand(3)+(k===1?1:0),7,13):D-10-rand(3);
+  const X=Math.floor((W-ww)/2),Z=2;
+  const length=starter?0:Math.min(2+k%3+rand(2),D-dd-Z-5);
+  const wing=starter?0:Math.min(ww-4,7+2*rand(3));
+  const offset=k===2?Math.floor((ww-wing)/2):(k%2?ww-wing:0);
+  const entry=starter?X+clamp(Math.floor(ww/2)+(k%3-1),2,ww-3):X+offset+Math.floor(wing/2);
+  const nose=Z+dd+length-1;
+  return {X,Z,ww,dd,wing,offset,length,entry,nose,stamp:style+[ww,dd,wing,offset,length,entry].join('/')};
+}
+function generateSurvival(p){
+  const {w:W,d:D,f:F}=p,plan=survivalPlan(p),blocks=new Map(),rand=randomizer(p.seed^0x148951a3);
+  const index=(x,y,z)=>x+z*W+y*W*D;
+  const valid=(x,y,z)=>x>=0&&x<W&&z>=0&&z<D&&y>=0;
+  const at=(x,y,z)=>valid(x,y,z)?blocks.get(index(x,y,z)):undefined;
+  function put(x,y,z,m){
+    if(!valid(x,y,z))return;
+    if(m===null)blocks.delete(index(x,y,z));else blocks.set(index(x,y,z),m);
+  }
+  function box(x0,y0,z0,x1,y1,z1,m){
+    for(let y=y0;y<=y1;y++)for(let z=z0;z<=z1;z++)for(let x=x0;x<=x1;x++)put(x,y,z,m);
+  }
+  function door(x,y,z){put(x,y,z,'doorlower');put(x,y+1,z,'doorupper')}
+  function stairs(x,z){
+    for(let f=0;f<F-1;f++)for(let i=1;i<=5;i++){
+      const y=1+f*5;
+      if(i>=3)put(x+i,y+5,z+2,null);
+      put(x+i,y+i,z+2,'steps');
+    }
+  }
+  function pine(x,z,height){
+    for(let t=0;t<height;t++){
+      const r=t===height-1?0:t<2?-1:height-t>3&&t%2===0?2:1;
+      for(let dx=-r;dx<=r;dx++)for(let dz=-r;dz<=r;dz++){
+        if(Math.abs(dx)+Math.abs(dz)>r+(r===2?1:0))continue;
+        if(!at(x+dx,t+2,z+dz))put(x+dx,t+2,z+dz,'pine');
+      }
+      if(t<height-2&&!at(x,t+2,z))put(x,t+2,z,'beam');
+    }
+    for(let j=2;j<height;j++)if(at(x,j,z)==='pine')put(x,j,z,'beam');
+  }
+  // S vodou je dno o jeden blok pod povrchem. Suché modely posuneme na nulu.
+  box(0,1,0,W-1,1,D-1,'grass');
+  const g={p,W,D,F,plan,put,at,box,door,stairs,pine,rand};
+  if(p.style==='castle')buildFortress(g);else buildLodge(g);
+  const wet=p.style==='castle'?p.moat:p.farm;
+  if(wet){
+    for(let x=0;x<W;x++)for(let z=0;z<D;z++)if(!at(x,0,z))put(x,0,z,'earth');
+  }
+  let H=0;const counts=new Map();
+  for(const [idx,id] of blocks){
+    H=Math.max(H,Math.floor(idx/(W*D))+1);
+    if(id==='doorupper')continue;
+    const k=id==='ladderN'?'ladder':id;
+    counts.set(k,(counts.get(k)||0)+1);
+  }
+  return {p,W,D,H,blocks,at,counts,plan,entry:plan.entry??plan.mid,ground:wet?0:1};
+}
+function buildLodge(g){
+  const {p,W,D,F,plan,put,at,box,door,stairs,pine,rand}=g;
+  const {X,Z,ww,dd,wing,offset,length,entry,nose}=plan;
+  const starter=p.style==='starter',log=starter?'oaklog':'beam',stone=starter?'cobble':'stonebrick';
+  const wall=p.wall,roof=p.roof,trim=starter?'oak':'darkoak',glass=starter?'pane':'glass';
+  const top=1+5*F,front=Z+dd-1,right=X+ww-1,L=X+offset,R=L+wing-1;
+  const extent=x=>x<X||x>right?0:x>=L&&x<=R?nose:front;
+  const inside=(x,z)=>z>=Z&&z<=extent(x);
+  const pitch=starter&&p.kind%2===1?1:2,spacing=starter?4:4+rand(2);
+  function gable(a,b,start,end,base,step){
+    for(let x=a-1;x<=b+1;x++){
+      const n=Math.min(x-a+1,b+1-x),rise=Math.floor(n/step),y=base+rise;
+      if(n>0){
+        for(const z of [start,end])for(let i=base;i<y;i++){
+          let mat=Math.abs(x-Math.floor((a+b)/2))===0?log:wall;
+          if(y-i===1)mat=trim;
+          if(i===base+1&&y>i+1&&Math.abs(x-(a+b)/2)<1.9)mat=glass;
+          put(x,i,z,mat);
+        }
+      }
+      for(let z=start-1;z<=end+1;z++){
+        const edge=z===end+1||z===start-1;
+        put(x,y,z,edge||n===0?trim:roof);
+        if(n>0&&n%step===0)put(x,y-1,z,edge?trim:roof);
+      }
+    }
+  }
+  for(let f=0;f<F;f++){
+    const y=1+f*5;
+    for(let x=X;x<=right;x++)for(let z=Z;z<=extent(x);z++){
+      const across=z===extent(x)||z===Z,side=!inside(x-1,z)||!inside(x+1,z);
+      const t=across?x-X:z-Z;
+      put(x,y,z,(across||side)?(f?log:stone):p.floor);
+      if(!across&&!side)continue;
+      const pillar=(across&&side)||t%spacing===0||(wing&&(x===L||x===R)&&z===front);
+      const window=!pillar&&((t%spacing===1||t%spacing===2)||(z===nose&&Math.abs(x-entry)===2));
+      for(let i=1;i<=4;i++){
+        const mat=pillar||i===4?log:i===1&&!f?stone:window&&i>=2?glass:wall;
+        put(x,y+i,z,mat);
+      }
+    }
+    if(f===0||f===F-1&&p.balcony&&!starter){
+      door(entry,y+1,nose);
+      for(const x of [entry-1,entry+1])box(x,y+1,nose,x,y+3,nose,log);
+      put(entry,y+3,nose,trim);
+    }
+    if(f===0&&(!starter||p.porch)){
+      const radius=starter?2:3;
+      box(entry-radius,y,nose+1,entry+radius,y,nose+2,p.floor);
+      for(const x of [entry-radius,entry+radius])box(x,y+1,nose+2,x,y+3,nose+2,log);
+      box(entry-radius,y+4,nose+1,entry+radius,y+4,nose+2,trim);
+      if(starter||!p.balcony||F===1)box(entry-radius,y+4,nose+3,entry+radius,y+4,nose+3,roof);
+    }
+    if(f>0&&f===F-1&&p.balcony&&!starter){
+      box(entry-3,y,nose+1,entry+3,y,nose+3,p.floor);
+      box(entry-3,y+1,nose+3,entry+3,y+1,nose+3,trim);
+      for(const x of [entry-3,entry+3]){
+        box(x,y+1,nose+1,x,y+1,nose+3,trim);
+        box(x,y+1,nose+2,x,y+4,nose+2,log);
+      }
+      box(entry-3,y+4,nose+1,entry+3,y+4,nose+3,trim);
+    }
+  }
+  if(p.roofType==='flat'){
+    for(let x=X;x<=right;x++)box(x-1,top,Z-1,x+1,top,extent(x)+1,roof);
+  }else if(starter)gable(X,right,Z,front,top,pitch);
+  else{
+    // Dva na sebe kolmé štíty. Střechy se setkávají nad společnou místností.
+    for(let z=Z-1;z<=front+1;z++){
+      const rise=Math.floor(Math.min(z-Z+1,front-z+1)/2);
+      const y=top+rise;
+      box(X-1,y,z,right+1,y,z,roof);
+      for(const x of [X-1,right+1])put(x,y,z,trim);
+      for(const x of [X,right])for(let t=top;t<y;t++)put(x,t,z,t===y-1?log:wall);
+      if(z!==Z-1&&z!==front+1&&Math.min(z-Z+1,front-z+1)%2===0)box(X-1,y-1,z,right+1,y-1,z,roof);
+    }
+    gable(L,R,front-1,nose,top,wing>=11?2:1);
+  }
+  // Přistávací plocha i průchod zůstávají volné v každém podlaží.
+  stairs(X,Z);
+  if(p.chimney){
+    const x=starter?right-2:(offset===0?right-2:X+2),z=Z+Math.floor(dd*.43);
+    const h=top+(p.roofType==='flat'?2:starter?Math.ceil(3/pitch)+2:Math.ceil(dd/4)+2);
+    box(x,top,z,x+(starter?0:1),h,z,stone);box(x,h+1,z,x+(starter?0:1),h+1,z,'basalt');
+  }
+  for(let z=nose+1;z<D;z++)for(let x=entry-1;x<=entry+1;x++){
+    if(at(x,1,z)==='grass')put(x,1,z,rand(6)===0?'cobble':'trail');
+  }
+  if(p.farm){
+    const left=entry>=(W-1)/2,margin=starter?2:3;
+    const room=(left?entry:W-1-entry)-margin,sz=Math.min(9,room);
+    const a=left?Math.min(1,room-sz):W-sz-Math.min(1,room-sz),b=a+sz-1;
+    const z0=starter?Math.max(nose+1,D-6):Math.max(nose+1,D-7),z1=D-1;
+    for(let x=a;x<=b;x++)for(let z=z0;z<=z1;z++){
+      const edge=x===a||x===b||z===z0||z===z1;
+      const ditch=x===a+1&&sz>3||sz>=7&&x===b-1;
+      if(edge)put(x,1,z,log);
+      else if(ditch){put(x,0,z,'earth');put(x,1,z,'water')}
+      else{put(x,1,z,'soil');put(x,2,z,'wheat')}
+    }
+  }
+  if(starter){
+    // Drobné osazení přední fasády ponechává prostor pro vlastní úpravy.
+    for(const x of [X,right])if(!at(x,2,nose+1)&&at(x,1,nose+1)==='grass')put(x,2,nose+1,'hedge');
+  }
+  if(!starter){
+    const treeX=entry<W/2?W-3:2;
+    pine(treeX,Math.min(D-4,front+3),7+rand(3));
+    for(let x=X;x<=right;x++){
+      const z=extent(x)+1;
+      if((x<L-1||x>R+1)&&at(x,1,z)==='grass'&&!at(x,2,z)&&rand(5)!==0)put(x,2,z,'hedge');
+    }
+    for(const x of [entry-2,entry+2])put(x,4,nose+1,'glow');
+    if(F>1&&p.balcony)put(entry,5*F,nose+1,'glow');
+  }
+}
+define('earth','dirt','Hlína',0x8f6846);
+
+function buildFortress(g){
+  const {p,W,D,F,plan,put,at,box,door,stairs,pine,rand}=g;
+  const {X,Z,r,c,wide,deep,mid,heights,cap}=plan;
+  const right=W-1-c,front=D-1-c,x2=X+wide-1,z2=Z+deep-1;
+  const center=X+Math.floor(wide/2),top=1+5*F,cloth=p.flagColor||'crimson';
+  const base=p.wall,dark=base==='cobble'?'stonebrick':'basalt',trim=base==='chalk'?'stone':'chalk';
+  const rubble=(x,y,z)=>{
+    const v=((Math.imul(x+z*119+y*743+p.seed,1597334677)>>>0)%71);
+    if(base!=='stonebrick'&&base!=='cobble')return base;
+    return v<(y<4?9:2)?'moss':v<16?'cobble':v>66?'stone':base;
+  };
+  function flag(x,y,z,length){
+    if(!p.flags)return;
+    const sign=x>=W-5?-1:1;
+    box(x,y,z,x,y+length+1,z,'beam');
+    for(let i=1;i<=length;i++){
+      const n=y+length+1-(i>length/2?1:0);
+      for(let j=0;j<2+(length===4&&i<4?1:0);j++)put(x+i*sign,n-j,z,i===1&&j===1?'gold':cloth);
+    }
+    put(x,y+length+2,z,'gold');
+  }
+  // Po obvodu je dvoublokový příkop, pod vodou pevné dno a u brány most.
+  if(p.moat){
+    for(let z=1;z<D-1;z++)for(let x=1;x<W-1;x++){
+      const gap=Math.min(x,z,W-1-x,D-1-z);
+      if(gap<=2){put(x,0,z,'earth');put(x,1,z,'water')}
+    }
+  }
+  for(let z=z2+1;z<D;z++){
+    const a=clamp((z-z2-1)/Math.max(1,front-z2-2),0,1);
+    const x=Math.round(center+(mid-center)*a);
+    box(x-1,1,z,x+1,1,z,p.moat&&z>front+1?'spruce':z%3?'cobble':'stonebrick');
+    if(z>front+1&&p.moat){
+      for(const edge of [mid-2,mid+2]){
+        put(edge,1,z,'darkoak');put(edge,2,z,'spruce');
+        if(z===D-1||z===front+2){put(edge,2,z,'beam');put(edge,3,z,'glow')}
+      }
+    }
+  }
+  // Průběžný ochoz v úrovni 6 a cimbuří na jeho vnější hraně.
+  function curtain(x,z,dx,dz,i){
+    for(let y=2;y<=5;y++)put(x,y,z,y===2?dark:rubble(x,y,z));
+    put(x,6,z,dark);put(x+dx,6,z+dz,p.floor);
+    put(x,7,z,base);
+    if(i%2===0)put(x,8,z,base);
+    if(i%5===0){
+      box(x-dx,2,z-dz,x-dx,5,z-dz,base);
+      put(x-dx,6,z-dz,dark);
+    }else if(i%5===2)put(x,4,z,'slit');
+  }
+  for(let x=c+r+1;x<right-r;x++){
+    curtain(x,c,0,1,x-c);curtain(x,front,0,-1,x-c);
+  }
+  for(let z=c+r+1;z<front-r;z++){
+    curtain(c,z,1,0,z-c);curtain(right,z,-1,0,z-c);
+  }
+  // Čtyři duté věže. Každá má z nádvoří vstup a uvnitř žebřík na ochoz.
+  const corners=[[c,c],[right,c],[c,front],[right,front]];
+  corners.forEach(([cx,cz],i)=>{
+    const sx=cx===c?1:-1,sz=cz===c?1:-1,h=heights[i];
+    const out=(u,v)=>Math.max(Math.abs(u),Math.abs(v))>r||Math.abs(u)+Math.abs(v)>r*2-1;
+    const border=(u,v)=>out(u-1,v)||out(u+1,v)||out(u,v+1)||out(u,v-1);
+    const peak=p.turrets&&cap[i];
+    for(let u=-r;u<=r;u++)for(let v=-r;v<=r;v++){
+      if(out(u,v))continue;
+      const x=cx+u,z=cz+v,edge=border(u,v);
+      put(x,1,z,dark);put(x,6,z,edge?dark:p.floor);put(x,h,z,dark);
+      if(edge){
+        for(let y=2;y<h;y++){
+          const slit=(u===0||v===0)&&(y===4||y===5||y===8||y===9);
+          const light=y===5&&((u===-sx*r&&v===0)||(v===-sz*r&&u===0));
+          put(x,y,z,y===2||y===6||y===h-1?dark:light?'glow':slit?'slit':rubble(x,y,z));
+        }
+      }
+      if(!peak&&edge){
+        put(x,h+1,z,base);if((Math.abs(u)+Math.abs(v))%2===r%2)put(x,h+2,z,base);
+      }
+    }
+    const ex=cx+sx,ez=cz+sz*r;
+    box(ex,2,ez,ex,4,ez,null);box(ex,7,ez,ex,9,ez,null);
+    box(cx+sx*r,7,cz+sz,cx+sx*r,9,cz+sz,null);
+    for(let j=1;j<=2;j++)put(ex,1,ez+sz*j,'cobble');
+    const ladderX=cx,ladderZ=cz-sz*(r-1);
+    for(let y=2;y<=(peak?6:h);y++){
+      put(ladderX,y,cz-sz*r,y===6?dark:base);
+      put(ladderX,y,ladderZ,sz===1?'ladder':'ladderN');
+    }
+    // Vystouplá koruna věže, zúžená v rozích.
+    for(let j=-r+1;j<r;j++)for(const dir of [-1,1]){
+      put(cx+j,h,cz+(r+1)*dir,dark);put(cx+(r+1)*dir,h,cz+j,dark);
+    }
+    if(peak){
+      let y=h+1;
+      for(let width=r+1;width>=0;width--){
+        const layers=width===r+1?1:width===0?2:width%2===1?2:1;
+        for(let a=-width;a<=width;a++)for(let b=-width;b<=width;b++){
+          if(width>=2&&Math.abs(a)+Math.abs(b)>width*2-1)continue;
+          if(Math.max(Math.abs(a),Math.abs(b))<width-1)continue;
+          box(cx+a,y,cz+b,cx+a,y+layers-1,cz+b,width===r+1?'slate':p.roof);
+        }
+        y+=layers;
+      }
+      flag(cx,y,cz,3);
+    }else if(i>1)flag(cx,h+1,cz,2);
+  });
+  // Oboustranně průchozí vstup s ustupujícím obloukem a praporci.
+  for(let x=mid-3;x<=mid+3;x++){
+    const t=Math.abs(x-mid);
+    box(x,2,front-1,x,8,front+1,base);
+    if(t<2){
+      box(x,2,front-1,x,t===0?6:5,front+1,null);
+      put(x,t===0?7:6,front+1,'beam');
+    }else{
+      box(x,2,front+2,x,7,front+2,t===3?dark:'beam');
+      if(t===3){
+        put(x,5,front+2,'glow');
+        if(p.flags)box(x,6,front+3,x,9,front+3,cloth);
+      }
+    }
+    box(x,6,front-1,x,6,front-1,p.floor);
+    box(x,7,front-1,x,9,front-1,null);
+    box(x,9,front,x,9,front+1,dark);
+    if((x-mid)%2===0)put(x,10,front+1,base);
+    if(p.flags&&t<=1)put(x,8,front+2,t===0?'gold':cloth);
+  }
+  // Palác má volné sály, nikde není vynucený nábytek.
+  for(let f=0;f<F;f++){
+    const y=1+5*f;
+    box(X,y,Z,x2,y,z2,p.floor);
+    for(let x=X;x<=x2;x++)for(let z=Z;z<=z2;z++){
+      const face=z===Z||z===z2,side=x===X||x===x2;
+      if(!face&&!side)continue;
+      const u=face?x-X:z-Z,corner=face&&side;
+      const pane=!corner&&(u%4===2||u%4===3)&&(face?x!==x2-1:z!==z2-1);
+      put(x,y,z,dark);
+      for(let v=1;v<=4;v++){
+        const mat=corner?trim:pane&&(v===2||v===3)?(u%4===2?'glass':'window'):rubble(x,y+v,z);
+        put(x,y+v,z,mat);
+      }
+      if((corner||u%4===0)&&face){
+        const edge=z===z2?1:-1;
+        box(x,y,z+edge,x,y+4,z+edge,corner?dark:base);
+      }
+    }
+    if(f===0){
+      door(center,2,z2);box(center-1,2,z2+1,center+1,4,z2+1,null);
+      for(const side of [-1,1]){
+        const x=center+2*side;box(x,2,z2+1,x,5,z2+1,base);put(x,4,z2+2,'glow');
+      }
+      box(center-1,5,z2+1,center+1,5,z2+1,trim);
+    }
+  }
+  stairs(X,Z);
+  box(X-1,top,Z-1,x2+1,top,z2+1,dark);
+  let spire=top;
+  if(p.roofType==='flat'||p.roofType==='auto'&&p.kind===2){
+    box(X,top,Z,x2,top,z2,p.roof);
+    for(let x=X;x<=x2;x++)for(let z=Z;z<=z2;z++)if(x===X||x===x2||z===Z||z===z2){
+      put(x,top+1,z,base);if((x+z)%2===0)put(x,top+2,z,base);
+    }
+  }else{
+    for(let n=0;n<=Math.floor((deep+1)/2);n++){
+      const inset=Math.min(Math.floor(wide/3),n),y=top+n+1;
+      box(X-1+inset,y,Z-1+n,x2+1-inset,y,z2+1-n,n===0?'slate':p.roof);
+      spire=y;
+    }
+  }
+  flag(center,spire+1,Math.floor((Z+z2)/2),4);
+  if(p.flags&&F>=2){
+    for(const x of [X+1,x2-1]){
+      box(x,top-4,z2+1,x,top-1,z2+1,cloth);put(x,top-2,z2+1,'gold');
+    }
+  }
+  for(const x of [c+3,right-3])if(front-z2>=8)pine(x,front-6,5+rand(3));
+  for(let z=c+r+2;z<=front-r-2;z++)for(const x of [c+2,right-2]){
+    if(at(x,1,z)==='grass'&&!at(x,2,z)&&rand(5)<3)put(x,2,z,'hedge');
+  }
+  // Cesta mezi věžemi musí zůstat volná i po osázení nádvoří.
+  for(let x=c+1;x<right;x++){
+    if(at(x,2,front-r-1)==='hedge')put(x,2,front-r-1,null);
+    if(at(x,1,front-r-1)==='grass')put(x,1,front-r-1,'trail');
+  }
+  for(let t=0;t<W;t++){
+    const x=rand(W),z=rand(D);
+    if(at(x,1,z)==='grass'&&!at(x,2,z)&&Math.abs(x-mid)>4&&(z<4||z>D-5||x<4||x>W-5))put(x,2,z,'hedge');
+  }
+}
+
+// Ortografická kamera. Při otočení vybíráme vždy jen přivrácené plochy.
+const dark={grass:0x835b40}, shadeCache=new Map();
+function tint(c,q){
+  q=clamp(Math.round(q*48),0,100);
+  const k=c*128+q;
+  if(shadeCache.has(k))return shadeCache.get(k);
+  const channel=(v,i)=>Math.min(255,Math.round(v*q/48+(i===2?15:i===1?10:5)*Math.max(0,1.08-q/48)));
+  const out='rgb('+[(c>>16),(c>>8)&255,c&255].map(channel).join(',')+')';
+  shadeCache.set(k,out);return out;
+}
+function hash(x,y,z){return Math.imul(x*367+y*67+z*229,2654435761)>>>0}
+function visible(b,sx,sz,cut){
+  const tag=[sx,sz,cut].join('/');
+  if(b.cache?.tag===tag)return b.cache.list;
+  const {W,D,at,blocks}=b, list=[],sample=(x,y,z)=>y<=cut&&at(x,y,z);
+  for(const [key,k] of blocks){
+    const y=Math.floor(key/(W*D));if(y>cut)continue;
+    const x=key%W,z=Math.floor(key/W)%D;
+    const tx=!sample(x+sx,y,z),tz=!sample(x,y,z+sz),ty=y===cut||!at(x,y+1,z);
+    if(!tx&&!tz&&!ty)continue;
+    const m=materials[k],t=m.texture,h=hash(x,y,z);
+    let hi=1;
+    if(ty&&cut>=b.H&&t!=='light'){
+      // Světlo přichází z levé přední strany.
+      for(let j=1;j<=14;j++){
+        const cover=at(x-Math.round(.76*j),y+j,z+Math.round(.38*j));
+        if(cover&&materials[cover].texture!=='glass'){hi=j<3?.69:.79;break}
+      }
+      if(at(x-1,y+1,z)||at(x,y+1,z+1))hi*=.91;
+    }
+    const ao=(dx,dz)=>sample(x+dx,y+1,z+dz)?.76:sample(x+dx,y+2,z+dz)?.90:1;
+    const noise=1+((h%107)/107-.5)*({grass:.13,leaf:.23,water:.10,plank:.08,brick:.06,log:.07}[t]||.018);
+    list.push({x,y,z,k,c:m.c,t,h,tx,tz,ty,lightX:tx&&ao(sx,0),lightZ:tz&&ao(0,sz),hi,noise,order:sx*x+sz*z+y});
+  }
+  list.sort((a,b)=>a.order-b.order);
+  b.cache={tag,list};
+  return list;
+}
+const defaultView=()=>({yaw:.57,pitch:.49,zoom:1,wire:false,mode:'3d',level:0});
+function draw(canvas,b,v,small=false,fast=false){
+  if(!b)return;
+  const ctx=canvas.getContext('2d'),dpr=Math.min(window.devicePixelRatio||1,2.25);
+  const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+  const cw=Math.round(w*dpr),ch=Math.round(h*dpr);
+  if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  const overhead=v.mode==='plan',c=overhead?1:Math.cos(v.yaw),s=overhead?0:Math.sin(v.yaw);
+  const a=overhead?1:Math.sin(v.pitch),e=overhead?0:Math.cos(v.pitch);
+  const sx=s<0?-1:1,sz=c<0?-1:1,cut=overhead?3+5*v.level:b.H;
+  const blocks=visible(b,sx,sz,cut);
+  const width=Math.abs(c)*b.W+Math.abs(s)*b.D,depth=Math.abs(s)*b.W+Math.abs(c)*b.D;
+  let lo=Infinity,hi=-Infinity;
+  for(const o of blocks){
+    const q=(s*(o.x+.5-b.W/2)+c*(o.z+.5-b.D/2))*a-o.y*e;
+    if(q<lo)lo=q;if(q>hi)hi=q;
+  }
+  const pad=(Math.abs(c)+Math.abs(s))*a*.5;lo-=e+pad;hi+=pad;
+  const side=small?5:w<520?12:45;
+  const size=Math.min((w-2*side)/width,(h-(small?7:overhead?84:47))/(hi-lo))*v.zoom;
+  if(size<=0)return;
+  const ox=w/2-(c*b.W-s*b.D)*size/2,oy=h/2-(s*b.W+c*b.D)*a*size/2-(hi+lo)*size/2+(overhead?17:0);
+  const ux=c*size,uy=a*s*size,vx=-s*size,vy=a*c*size,hh=e*size;
+  const pos=(x,y,z)=>[ox+ux*x+vx*z,oy+uy*x+vy*z-hh*y];
+  if(!small){
+    const line=(u,v)=>{ctx.moveTo(...u);ctx.lineTo(...v)};
+    const span=Math.ceil(Math.max(w,h)/Math.max(size*a,1))+Math.max(b.W,b.D);
+    const step=overhead?1:(size>15?2:4);
+    ctx.lineWidth=.85;ctx.strokeStyle='rgba(155,182,204,.106)';ctx.beginPath();
+    for(let i=-span;i<=span;i+=step){line(pos(i,0,-span),pos(i,0,span));line(pos(-span,0,i),pos(span,0,i))}
+    ctx.stroke();ctx.save();
+    ctx.shadowColor='rgba(0,0,0,.65)';ctx.shadowBlur=22*dpr;ctx.shadowOffsetY=11*dpr;
+    ctx.fillStyle='#11151c';ctx.beginPath();
+    for(const [x,z] of [[0,0],[b.W,0],[b.W,b.D],[0,b.D]])ctx.lineTo(...pos(x,b.ground||0,z));
+    ctx.closePath();ctx.fill();ctx.restore();
+  }
+  ctx.lineJoin='round';
+  function quad(x,y,dx,dy,ex,ey,col,stroke=false){
+    ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+dx,y+dy);
+    ctx.lineTo(x+dx+ex,y+dy+ey);ctx.lineTo(x+ex,y+ey);ctx.closePath();ctx.fill();
+    if(stroke){ctx.lineWidth=v.wire?.85:.64;ctx.strokeStyle=v.wire?'rgba(13,20,29,.67)':col;ctx.stroke()}
+  }
+  const detail=!fast&&!small&&size>6;
+  function paint(o,x,y,dx,dy,ex,ey,lit,top,axis){
+    const t=o.t,ink=top?o.c:dark[t]||o.c;
+    const f=t==='light'?1.13:o.noise*lit;
+    const color=ink;
+    let q=t==='glass'&&!top?f*(.93+.09*(o.y%5)):f;
+    if(t==='water')q=1+((o.x+o.z)%4)*.03;
+    quad(x,y,dx,dy,ex,ey,tint(color,q),true);
+    if(!detail)return;
+    const mark=(u,v,w,h,col)=>quad(x+u*dx+v*ex,y+u*dy+v*ey,w*dx,w*dy,h*ex,h*ey,col);
+    const dim='rgba(18,21,30,.19)',shine='rgba(255,255,255,.25)';
+    if(t==='crop'){
+      if(top){mark(.03,.07,.95,.09,dim);mark(.11,.47,.77,.14,shine);mark(.27,.75,.4,.10,dim)}
+      mark(.12,.03,.11,.86,shine);mark(.57,.14,.12,.8,dim);mark(.79,.18,.1,.79,shine);
+    }else if(t==='rung'){
+      for(let j=0;j<3;j++)mark(0,.1+j*.31,1,.13,dim);
+    }else if(t==='glass'){
+      mark(0,0,1,.065,shine);mark(0,0,.06,1,dim);
+      if(!top&&((o.y+(axis?o.x:o.z))%5===1)){
+        mark(.15,.55,.21,.21,shine);mark(.36,.34,.21,.21,shine);mark(.57,.13,.21,.21,shine);
+      }
+    }else if(t==='water'){
+      if(o.h%7<3){mark(.13,.25,.58,.12,shine);mark(.5,.4,.36,.10,shine)}
+      if(o.z===b.D-2||o.x===b.W-3)mark(.05,.87,.9,.13,shine);
+    }else if(t==='plank'||t==='brick'){
+      mark(0,.045,1,.05,dim);mark(0,.51,1,.052,dim);
+      if(t==='brick'){mark(.5,0,.055,.5,dim);mark(0,.5,.055,.5,dim)}
+      else mark((o.h%4)*.18,.72,.26,.06,dim);
+    }else if(t==='log'&&!top||t==='door'){
+      mark(0,0,.08,1,dim);mark(.38,0,.10,1,dim);
+      if(o.k==='lower'||o.k==='doorlower')mark(.7,.12,.17,.17,'#fed377');
+    }else if(t==='leaf'||t==='grass'){
+      const d=(o.h%4)*.18,r=((o.h>>5)&3)*.18;
+      if(t==='grass'&&!top){mark(0,0,1,.28,tint(o.c,f));mark(d,.27,.25,.15,tint(o.c,f))}
+      if(t==='leaf'||o.h%3===0){mark(d,r,.22,.21,'rgba(255,255,186,.14)');mark(.68-d,.73-r,.20,.23,'rgba(22,51,9,.13)')}
+    }else if(t==='light'){mark(.18,.18,.64,.64,'#fff6ca')}
+  }
+  for(const o of blocks){
+    const x=ox+o.x*ux+o.z*vx,y=oy+o.x*uy+o.z*vy-(o.y+1)*hh;
+    if(x<-2*size||x>w+2*size||y<-3*size||y>h+2*size)continue;
+    if(o.tx&&!overhead)paint(o,x+(sx>0?ux:0),y+(sx>0?uy:0),vx,vy,0,hh,(sx>0?.69:.91)*o.lightX,false,0);
+    if(o.tz&&!overhead)paint(o,x+(sz>0?vx:0),y+(sz>0?vy:0),ux,uy,0,hh,(sz>0?.94:.76)*o.lightZ,false,1);
+    if(o.ty)paint(o,x,y,ux,uy,vx,vy,1.085*o.hi,true,0);
+  }
+
+  if(overhead&&b.p.f>1){
+    const {X,Z}=b.plan,[x,z]=pos(X+1,0,Z+2);
+    ctx.save();ctx.translate(x,z);ctx.scale(size,size);
+    ctx.fillStyle='#95633d';ctx.fillRect(0,0,5,1);
+    ctx.lineWidth=.065;ctx.strokeStyle='#553924';
+    for(let i=0;i<5;i++)ctx.strokeRect(i,0,1,1);
+    ctx.strokeStyle='#fff9dc';ctx.lineWidth=.105;
+    ctx.beginPath();ctx.moveTo(.4,.5);ctx.lineTo(4.65,.5);ctx.lineTo(4.25,.25);ctx.moveTo(4.65,.5);ctx.lineTo(4.25,.75);ctx.stroke();ctx.restore();
+  }
+}
+
+function varint(n){const a=[];do{let b=n&127;n>>>=7;if(n)b|=128;a.push(b)}while(n);return a}
+function u16(n){return [n>>8&255,n&255]}function i32(n){return [n>>>24&255,n>>>16&255,n>>>8&255,n&255]}function str(s){const b=new TextEncoder().encode(s);return [...u16(b.length),...b]}
+function tag(type,name,payload){return [type,...str(name)].concat(payload)}function tagInt(n,v){return tag(3,n,i32(v))}function tagShort(n,v){return tag(2,n,u16(v))}function tagString(n,v){return tag(8,n,str(v))}function tagByteArray(n,a){return tag(7,n,i32(a.length).concat(a))}function tagIntArray(n,a){return tag(11,n,[...i32(a.length),...a.flatMap(i32)])}function compound(n,tags){return tag(10,n,[...tags.flat(),0])}function listEmptyComp(n){return tag(9,n,[10,...i32(0)])}
+
+function schematic(model){
+  const {W,D:L,blocks,ground=0}=model,H=model.H-ground;
+  const paletteMap=new Map([['minecraft:air',0]]);
+  for(const k of blocks.values()){
+    const id=materials[k].id;
+    if(!paletteMap.has(id))paletteMap.set(id,paletteMap.size);
+  }
+  const paletteTags=Array.from(paletteMap,([name,id])=>tagInt(name,id)),data=[];
+  for(let i=0;i<W*H*L;i++){
+    const state=blocks.get(i+ground*W*L);
+    data.push(...varint(state?paletteMap.get(materials[state].id):0));
+  }
+  const rootChildren=[tagInt('Version',2),tagInt('DataVersion',3465),tagShort('Width',W),tagShort('Height',H),tagShort('Length',L),tagIntArray('Offset',[0,0,0]),compound('Palette',paletteTags),tagInt('PaletteMax',paletteMap.size),tagByteArray('BlockData',data),listEmptyComp('BlockEntities'),listEmptyComp('Entities'),compound('Metadata',[tagString('Name','BUILDHUB AI Build'),tagString('Author','BUILDHUB AI')])];const nbt=[10,...str('Schematic')].concat(rootChildren.flat(),0);const raw=new Uint8Array(nbt);
+  return raw;
+}
+async function download(model){
+  try{
+    if(!('CompressionStream' in window))throw Error('Zkus novější verzi Safari, Firefoxu nebo Chromu.');
+    const raw=schematic(model);
+    const compressed=new Blob([raw]).stream().pipeThrough(new CompressionStream('gzip'));
+    const url=URL.createObjectURL(await new Response(compressed).blob());
+    const a=document.createElement('a');a.href=url;
+    a.download='buildhub-'+model.p.style+'-'+model.p.seed.toString(36)+'.schem';
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000);
+    notifyUser('Soubor .schem je připravený ke stažení.');
+  }catch(err){notifyUser('Chyba při exportu. '+err.message)}
+}
+
+const $=id=>document.getElementById(id);
+const symbols={
+  castle:'M3 21V5h3v3h3V5h2v7h2V5h2v3h3V5h3v16H3Zm7 0v-4a2 2 0 0 1 4 0v4',
+  house:'m3 10 9-7 9 7v11h-7v-7h-4v7H3z',flag:'M5 22V3m0 1c5-4 9 4 15 0v10c-6 4-10-4-15 0',
+  leaf:'M4 20 15 9M6 17c-6-12 9-10 14-14 1 13-4 19-14 14Z',
+  smoke:'M6 21V11h12v10m-14-10h16M9 8c-3-4 4-2 2-6m3 6c-2-2 4-2 2-5',
+  blocks:'M12 2 3 6.7 12 11 21 6.7 12 2ZM3 12l9 4.5 9-4.5M3 17l9 4.5 9-4.5',
+  download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+  reset:'M4 4v6h6M4 10a8.2 8.2 0 1 1 0 5',
+  close:'m6 6 12 12M6 18 18 6',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4.5 2.6C12 12.5 12 13 12 14M12 17h.01',
+  wand:'m3 18 12-12 3 3-12 12-3-3ZM12 9l3 3M5 3v4M3 5h4M19 14v4M17 16h4M20 2v3M18.5 3.5h3',
+  water:'M2 8q2.5 3 5 0 2.5-3 5 0t5 0 5 0M2 13q2.5 3 5 0 2.5-3 5 0t5 0 5 0M2 18q2.5 3 5 0 2.5-3 5 0t5 0 5 0',
+  garage:'M3 21V8l9-5 9 5v13M6 21V10h12v11M6 14h12M6 18h12',
+  balcony:'M5 12V4h14v8M12 4v8M2 12h20M3 20h18M4 12v8M8 12v8M12 12v8M16 12v8M20 12v8',
+  chevron:'M6 9l6 6 6-6',shuffle:'M3 6h3c6 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-2 4-3m4-6c1-2 2-3 4-3h3m-3-3 3 3-3 3',
+  cube:'M12 2 3 7v10l9 5 9-5V7L12 2Zm0 10v10M3 7l9 5 9-5',
+  plan:'M3 3h18v18H3zM12 3v6m0 4v8m0-9h9M3 9h4',
+  move:'M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3',
+  grid:'M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18',
+  minus:'M5 12h14',plus:'M5 12h14M12 5v14',fit:'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',
+  left:'M15 6l-6 6 6 6',right:'M9 6l6 6-6 6',check:'m5 12 4 4L19 6',
+  options:'M3 7h3m4 0h11M3 17h11m4 0h3M10 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M18 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0'
+};
+const svg=k=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+symbols[k]+'"/></svg>';
+document.querySelectorAll('[data-icon]').forEach(x=>x.innerHTML=svg(x.dataset.icon));
+const choice={
+  wall:['Fasáda','clay','cobble','chalk','wall','quartz','stone','oak','spruce','darkoak','stonebrick'],
+  roof:['Krytina','blue','teal','brick','oak','gray','black','slate','darkoak','spruce','wall'],
+  floor:['Podlaha','oak','spruce','quartz','darkoak','stone'],
+  flagColor:['Prapory','crimson','royal','violet','gold'],
+  roofType:['Tvar střechy','auto','flat','gable']
+};
+for(const [k,[label,...list]] of Object.entries(choice)){
+  const row=document.createElement('label');row.className='row choice';row.textContent=label;
+  const sel=document.createElement('select');sel.id=k;
+  for(const name of list)sel.add(new Option(materials[name]?.label||({auto:'Podle stylu',flat:'Plochá',gable:'Sedlová'})[name],name));
+  row.appendChild(sel);$('choices').append(row);
+  sel.onchange=()=>edit({[k]:sel.value});
+}
+const localKey='buildhub.0.5.variants';
+const baseVariants=[
+ {...preset('castle'),kind:0,seed:2312791},{...preset('survival'),kind:1,seed:22749821},
+ {...preset('starter'),kind:0,seed:782304},{...preset('castle'),kind:2,seed:573810,moat:false,roof:'brick',flagColor:'royal',f:2}
+].map((x,i)=>({...x,id:4-i}));
+function restore(){
+  try{
+    const data=JSON.parse(localStorage.getItem(localKey));
+    const int=(k,min,max)=>Number.isInteger(k)&&k>=min&&k<=max;
+    if(data&&Array.isArray(data.items)&&data.items.length>0&&data.items.length<=10&&data.items.every(p=>
+      Object.hasOwn(titles,p.style)&&int(p.id,1,1e9)&&int(p.seed,0,4294967295)&&int(p.kind,0,5)&&int(p.w,15,47)&&int(p.d,15,45)&&int(p.f,1,3)&&fit(p).w===p.w&&fit(p).d===p.d&&fit(p).f===p.f&&
+      ['pool','garage','balcony'].every(k=>typeof p[k]==='boolean')&&typeof p.text==='string'&&p.text.length<=400&&
+      Object.entries(choice).every(([k,l])=>(k==='flagColor'&&!isSurvival(p.style))||l.slice(1).includes(p[k]))
+    ))return data;
+  }catch{}
+  return {items:baseVariants,active:4};
+}
+const saved=restore();
+let variants=saved.items,state=variants.find(p=>p.id===saved.active)||variants[0],model,view=defaultView(),timer;
+function persist(){try{localStorage.setItem(localKey,JSON.stringify({active:state.id,items:variants}))}catch{}}
+function notifyUser(msg){$('toast').hidden=false;$('toast').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3200)}
+const pressed=(el,b)=>el.setAttribute('aria-pressed',String(!!b));
+const number=x=>x.toLocaleString('cs-CZ');
+function sync(){
+  const cfg=survival[state.style],castle=state.style==='castle';
+  const [a,b,c,d,f]=limitsFor(state.style);
+  $('w').min=a;$('w').max=b;$('d').min=c;$('d').max=d;
+  $('floorName').textContent=castle?'Podlaží paláce':'Podlaží';
+  const family=cfg?'new':'old';
+  document.querySelectorAll('[data-family]').forEach(x=>pressed(x,x.dataset.family===family));
+  document.querySelectorAll('[data-style]').forEach(x=>x.hidden=isSurvival(x.dataset.style)!==!!cfg);
+  document.querySelectorAll('[data-f]').forEach(x=>x.hidden=+x.dataset.f>f);
+  $('flagColor').parentNode.hidden=!castle||!state.flags;
+  const features=cfg?cfg.features.map(x=>x[0]):['pool','garage','balcony'];
+  document.querySelectorAll('.features button').forEach(x=>{
+    x.hidden=!features.includes(x.id);pressed(x,state[x.id]);
+  });
+
+  for(const id of ['w','d']){
+    let slider=$(id);slider.value=state[id];$(id+'Val').value=state[id];
+    slider.style.setProperty('--val',100*(state[id]-slider.min)/(slider.max-slider.min)+'%');
+  }
+  for(const k in choice)$(k).value=state[k];
+  document.querySelectorAll('[data-style]').forEach(b=>pressed(b,b.dataset.style===state.style));
+  document.querySelectorAll('[data-f]').forEach(b=>pressed(b,+b.dataset.f===state.f));
+  for(const key of ['pool','garage','balcony'])pressed($(key),state[key]&&(key!=='balcony'||state.f>1));
+  $('balcony').disabled=state.f===1;
+  $('balcony').title=state.f===1?'Balkon vyžaduje aspoň dvě podlaží.':'';
+  $('title').textContent=titles[state.style];
+  $('stats').innerHTML='<span>'+[model.W,model.H-(model.ground||0),model.D].join(' × ')+'</span><span>'+state.f+' podlaží</span><span>'+number(model.blocks.size)+' bloků</span>';
+  $('model').ariaLabel=titles[state.style]+' · '+layoutName(state)+'. '+Array.from($('stats').children,s=>s.textContent).join(', ');
+  $('levels').replaceChildren();view.level=Math.min(state.f-1,view.level);
+  for(let i=0;i<state.f;i++){
+    const btn=document.createElement('button');btn.textContent=i?i+'. patro':'Přízemí';pressed(btn,i===view.level);
+    btn.onclick=()=>{view.level=i;syncView();paint()};$('levels').appendChild(btn);
+  }
+  syncView();
+}
+function syncView(){
+  const flat=view.mode==='plan';
+  $('levelBar').hidden=!flat;
+  Array.from($('levels').children).forEach((btn,i)=>pressed(btn,i===view.level));
+  document.querySelectorAll('[data-view]').forEach(btn=>pressed(btn,view.mode===btn.dataset.view));
+  $('model').style.cursor=flat?'default':'';
+  $('hint').textContent=flat?(state.f>1?'Řez ve výšce oken · šipka ukazuje směr schodů vzhůru':'Řez ve výšce oken · vstup je dole'):matchMedia('(pointer:coarse)').matches?'Otáčej prstem, přibližuj dvěma prsty':'Tažením otáčej, kolečkem přibližuj';
+  $('scale').textContent=Math.round(view.zoom*100)+' %';pressed($('wire'),view.wire);
+}
+function paint(fast=false){draw($('model'),model,view,false,fast)}
+function stylePreviews(){
+  document.querySelectorAll('[data-style]').forEach(btn=>{
+    const style=btn.dataset.style;if(btn.hidden) return;
+    const tmp=createModel(isSurvival(style)?{...preset(style),w:style==='castle'?29:style==='starter'?15:23,d:style==='castle'?29:style==='starter'?15:21,seed:43579012,kind:0,moat:false,farm:false}:{...initial,style,...defaults[style],w:18,d:17,f:style==='box'?1:2,pool:false,balcony:false,kind:style==='cabin'?4:0,seed:2467906});
+    draw(btn.firstElementChild,tmp,{...defaultView(),pitch:.396},true);
+  });
+}
+function navState(){
+  const g=$('gallery');
+  $('previous').disabled=g.scrollLeft<=1;
+  $('next').disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-2;
+}
+function gallery(rebuild=false){
+  const g=$('gallery');
+  $('count').textContent=variants.length+' / 10';
+  const reused=new Map(Array.from(g.children,btn=>[+btn.dataset.id,btn]));
+  if(rebuild){
+    g.replaceChildren();
+    for(const p of variants){
+      if(reused.has(p.id)){g.appendChild(reused.get(p.id));continue}
+      const btn=document.createElement('button');
+      btn.dataset.id=p.id;
+      btn.innerHTML='<span>#'+String(p.id).padStart(2,'0')+'</span><i>'+svg('check')+'</i><canvas></canvas>';
+      btn.onclick=()=>{
+        if(state.id===p.id)return;
+        state=variants.find(x=>x.id===p.id);$('prompt').value=state.text;view.zoom=1;refresh();
+      };
+      g.append(btn);
+    }
+  }
+  for(const btn of g.children){
+    const p=variants.find(x=>x.id===+btn.dataset.id),active=p.id===state.id;
+    btn.title=titles[p.style]+' · '+layoutName(p)+' · '+p.w+' × '+p.d;
+    btn.setAttribute('aria-label','Návrh '+p.id+' · '+btn.title);
+    pressed(btn,active);
+    const thumb=btn.querySelector('canvas');
+    const mark=[thumb.clientWidth,thumb.clientHeight,JSON.stringify(p)].join('/');
+    if(thumb._stamp!==mark){
+      draw(thumb,active?model:createModel(p),{...defaultView(),zoom:.90},true);thumb._stamp=mark;
+    }
+  }
+  navState();
+}
+let lastFamily='';
+function refresh(rebuild=false){
+  model=createModel(state);sync();paint();gallery(rebuild);persist();
+  const family=isSurvival(state.style)?'new':'old';
+  if(family!==lastFamily){lastFamily=family;stylePreviews()}
+  const current=$('gallery').querySelector('[aria-pressed=true]');
+  if(rebuild&&current&&state.id!==variants[0].id)current.scrollIntoView({block:'nearest',inline:'nearest'});
+
+}
+function edit(changes){
+  state=fit({...state,...changes});variants=variants.map(p=>p.id===state.id?state:p);refresh();
+}
+function chooseVariant(params,items,rand=()=>Math.random()){
+  const occupied=new Set(items.map(x=>buildingPlan(x).stamp)),recent=new Set(items.slice(0,2).map(p=>p.kind));
+  const options=layouts.map((_,i)=>i).filter(i=>!recent.has(i)&&i!==params.kind);
+  const index=Math.floor(rand()*options.length),id=Math.max(0,...items.map(x=>x.id))+1;
+  for(let i=0;i<256;i++){
+    const kind=i<160?options[(index+i)%options.length]:i%6;
+    const p={...params,id,kind,seed:(Math.floor(rand()*4294967296)+Math.imul(i,0x9e3779b9))>>>0};
+    if(kind!==params.kind&&!occupied.has(buildingPlan(p).stamp))return p;
+  }
+  return {...params,id,kind:options[index],seed:(params.seed+17937)>>>0};
+}
+function addVariant(params=state){
+  state=chooseVariant(fit(params),variants);variants=[state,...variants.slice(0,9)];
+  $('prompt').value=state.text;view.zoom=1;
+  closePanel();refresh(true);$('gallery').scrollLeft=0;navState();
+}
+function interpret(text,current){
+  const v=text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const out={text},style=/\b(hrad\w*|pevnost\w*|castle|fortress|tvrz\w*)\b/.test(v)?'castle':/start(er|ovni|ovaci)|zacatecn|prvni (dum|zaklad)|mala zaklad/.test(v)?'starter':/survival|zakladn|base/.test(v)?'survival':/chat[ayu]|cabin|horsk|srub|chalet|rouben/.test(v)?'cabin':/minimal|jednoduch|kubus|hranat/.test(v)?'box':/vil[auy]|modern|villa/.test(v)?'modern':null;
+  if(style&&style!==current.style)Object.assign(out,preset(style),{text});
+  const dims=v.match(/\b(\d{1,3})\s*[x×*]\s*(\d{1,3})\b/);
+  if(dims){out.w=+dims[1];out.d=+dims[2]}
+  if(/jedno patro|prizem|bungal|jednopodlaz|one[- ]store?y|(?:1|one)\s*(?:floor|patro|podlazi)/.test(v))out.f=1;
+  else if(/tri patr|tremi patr|tripatr|tri podlaz|3\s*(pat|podl|floor|stor)|three[- ](floor|stor)|tremi podlaz|tripodlaz/.test(v))out.f=3;
+  else if(/dve patr|dvema patr|dvoupatr|dve podlaz|dvoupodlaz|2\s*(pat|podl|floor|stor)|two[- ](floor|stor)|dvema podlaz/.test(v))out.f=2;
+  for(const [k,re] of [['pool',/bazen|pool/],['garage',/garaz|garage/],['balcony',/balkon|balcon|teras/],['moat',/prikop|moat|mostem/],['flags',/prapor|vlaj|flag/],['turrets',/spicat|kuzelov|spire/],['porch',/zaprazi|porch/],['chimney',/komin|chimney/],['farm',/polick|pole\b|farm|pol[iem]\b|zah[o|r]n/]]){
+    const m=v.match(re);
+    if(m)out[k]=!/(?:bez|zadn[eyao]|no|without|nechci)\s+(?:(?:bazenu|garaze|balkonu|pool|garage|balcony|prikopu|praporu|vlajek|kominu|policka|moat|flags|chimney|farm)\s+(?:a |ani |and |or )?)?$/.test(v.slice(0,m.index));
+  }
+  if(/sedlov|gable/.test(v))out.roofType='gable';if(/ploch|flat roof/.test(v))out.roofType='flat';
+  if(/bil[yaou]|white/.test(v))out.wall='wall';if(/dreven|wooden/.test(v))out.wall='oak';
+  if(/kamen|stone/.test(v))out.wall=(style||current.style)==='castle'?'stonebrick':'stone';
+  if(/modr\w* (prapor|vlaj)|blue flags/.test(v))out.flagColor='royal';
+  if(/cerven\w* (prapor|vlaj)|red flags/.test(v))out.flagColor='crimson';
+  if(/fialov\w* (prapor|vlaj)|purple flags/.test(v))out.flagColor='violet';
+  if(/modr\w* strech|blue roof/.test(v))out.roof='blue';
+  if(/cerven\w* strech|red roof/.test(v))out.roof='brick';
+  if(/cern\w* (?:barv\w* )?strech|black roof/.test(v))out.roof='black';
+  return Object.keys(out).length>1||style?fit({...current,...out}):null;
+}
+function goPrompt(){
+  const text=$('prompt').value.trim(),parsed=interpret(text,state);
+  if(!parsed){showHelp();return}
+  addVariant(parsed);notifyUser('Zadání použito. Rozměry jsou v blocích.');
+}
+$('apply').onclick=goPrompt;
+$('prompt').onkeydown=ev=>{if(ev.key==='Enter'&&!ev.shiftKey){ev.preventDefault();goPrompt()}};
+$('styles').querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
+  selectStyle(btn.dataset.style);
+});
+function selectStyle(style){
+  if(style===state.style)return;
+  const match=variants.find(p=>p.style===style);
+  if(match){state=match;view.zoom=1;view.level=0;$('prompt').value=state.text;refresh();$('gallery').querySelector('[aria-pressed=true]').scrollIntoView({block:'nearest',inline:'nearest'})}
+  else{
+    state=chooseVariant({...preset(style),kind:state.kind},variants);
+    variants=[state,...variants.slice(0,9)];view.zoom=1;view.level=0;$('prompt').value='';refresh(true);$('gallery').scrollLeft=0;
+  }
+}
+document.querySelectorAll('[data-family]').forEach(btn=>btn.onclick=()=>{
+  const desired=btn.dataset.family==='new';
+  if(desired!==isSurvival(state.style))selectStyle(variants.find(p=>isSurvival(p.style)===desired)?.style||(desired?'castle':'modern'));
+});
+for(const k of ['pool','garage','balcony','moat','flags','turrets','farm','porch','chimney'])$(k).onclick=()=>edit({[k]:!state[k]});
+for(const k of ['w','d'])$(k).oninput=()=>edit({[k]:+$(k).value});
+document.querySelectorAll('[data-f]').forEach(btn=>btn.onclick=()=>edit({f:+btn.dataset.f}));
+$('reset').onclick=()=>{view=defaultView();$('prompt').value='';edit(preset(state.style));notifyUser('Výchozí nastavení obnoveno.')};
+$('export').onclick=()=>download(model);
+document.querySelectorAll('.newVariant').forEach(btn=>btn.onclick=()=>addVariant());
+$('gallery').onscroll=navState;
+for(const k of ['previous','next'])$(k).onclick=()=>$('gallery').scrollBy({left:(k==='previous'?-1:1)*($('gallery').firstChild.clientWidth+13),behavior:'smooth'});
+$('finish').ontoggle=()=>{if($('finish').open)$('finish').scrollIntoView({block:'nearest'})};
+function closePanel(){document.body.classList.remove('editing');$('openPanel').setAttribute('aria-expanded','false')}
+$('openPanel').onclick=()=>{document.body.classList.add('editing');$('openPanel').setAttribute('aria-expanded','true');stylePreviews();$('closePanel').focus()};
+$('closePanel').onclick=$('backdrop').onclick=closePanel;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dialog').open)closePanel()});
+function modal(title,html){$('modalTitle').textContent=title;$('modalContent').innerHTML=html;$('dialog').showModal()}
+$('dismiss').onclick=()=>$('dialog').close();
+$('dialog').onclick=e=>{if(e.target!==$('dialog'))return;const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('dialog').close()};
+function showHelp(){modal('Textové zadání','<p>Popiš styl, šířku a hloubku pozemku, počet podlaží, střechu nebo doplňky.</p><p><b>Hrad 41 × 37, tři podlaží, s příkopem a modrými prapory.</b></p><p>Starter Base má pozemek 15–27 × 15–25 a nejvýš 2 podlaží. Survival House využívá 23–41 × 21–37 bloků a hrad 29–47 × 29–45. Palác i větší domy mají až 3 podlaží. Hodnoty mimo rozsah se upraví na nejbližší povolenou.</p><p>Generátor čte česká a anglická klíčová slova přímo v prohlížeči. Nezadané parametry přebírá z editoru. Nepoužívá externí AI.</p>')}
+$('help').onclick=showHelp;
+$('openList').onclick=()=>{
+  const stacks=(k,n)=>n>=64&&!['water','wheat','soil'].includes(k)?'<small>'+Math.floor(n/64)+' × 64'+(n%64?' + '+n%64:'')+'</small>':'';
+  const rows=Array.from(model.counts).sort((a,b)=>b[1]-a[1]).map(([k,n])=>'<div class="item"><i style="background:'+tint(materials[k].c,1)+'"></i>'+materials[k].label+'<b>'+number(n)+stacks(k,n)+'</b></div>').join('');
+  modal('Seznam bloků','<p>'+titles[state.style]+' · '+number(model.blocks.size)+' obsazených polí včetně pozemku. Dveře jsou v seznamu po kusech, voda po zdrojových blocích.</p>'+rows+'<p>Export zahrnuje všechna podlaží. Formát Sponge Schematic v2 pro Minecraft Java Edition.</p>');
+};
+
+let raf=0,settleTimer;
+function queuePaint(){
+  if(!raf)raf=requestAnimationFrame(()=>{raf=0;paint(true)});
+  clearTimeout(settleTimer);settleTimer=setTimeout(()=>paint(),115);
+}
+function zoomTo(z){view.zoom=clamp(z,.55,2.4);syncView();queuePaint()}
+$('minus').onclick=()=>zoomTo(view.zoom/1.16);
+$('plus').onclick=()=>zoomTo(view.zoom*1.16);
+$('scale').onclick=()=>zoomTo(1);
+$('wire').onclick=()=>{view.wire=!view.wire;syncView();paint()};
+$('home').onclick=()=>{view=defaultView();syncView();paint()};
+document.querySelectorAll('[data-view]').forEach(btn=>btn.onclick=()=>{
+  view.mode=btn.dataset.view;view.zoom=1;syncView();paint();
+});
+const canvas=$('model'),touches=new Map();
+const span=()=>{const [a,b]=Array.from(touches.values());return Math.hypot(a.x-b.x,a.y-b.y)};
+canvas.addEventListener('pointerdown',e=>{touches.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{
+  if(!touches.has(e.pointerId))return;
+  const old=touches.get(e.pointerId),len=touches.size===2?span():0;
+  touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(len>0){zoomTo(view.zoom*span()/len);return}
+  if(touches.size===1&&view.mode==='3d'){
+    view.yaw-=(e.clientX-old.x)*.009;view.pitch=clamp(view.pitch+(e.clientY-old.y)*.006,.12,1.42);queuePaint();
+  }
+});
+for(const k of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(k,e=>touches.delete(e.pointerId));
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoomTo(view.zoom*Math.exp(-e.deltaY*.0012))},{passive:false});
+canvas.onkeydown=e=>{
+  if(e.key==='+'||e.key==='=')zoomTo(view.zoom*1.12);
+  else if(e.key==='-')zoomTo(view.zoom/1.12);
+  else if(e.key==='ArrowRight')view.yaw-=.15;
+  else if(e.key==='ArrowLeft')view.yaw+=.15;
+  else if(e.key==='ArrowDown')view.pitch=clamp(view.pitch+.1,.12,1.42);
+  else if(e.key==='ArrowUp')view.pitch=clamp(view.pitch-.1,.12,1.42);
+  else return;
+  e.preventDefault();queuePaint();
+};
+$('prompt').value=state.text;refresh(true);
+let resizeTimer;
+new ResizeObserver(()=>{paint();clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{stylePreviews();const scroll=$('gallery').scrollLeft;gallery(true);$('gallery').scrollLeft=scroll;navState()},120)}).observe($('scene'));
+</script>
+</body></html>
