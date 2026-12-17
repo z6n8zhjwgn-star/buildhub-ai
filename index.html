@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111417">
-<title>BUILDHUB AI · Generátor staveb v0.5</title>
+<title>BUILDHUB AI · Generátor staveb v0.6</title>
 <style>:root{color-scheme:dark;--bg:#101215;--panel:#16191d;--line:#2c3036;--muted:#a4aab3;--green:#b1f578;--soft:#253326;--light:#f4f6f7;--field:#1e2227;--header:68px;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px}
 *{box-sizing:border-box}body{margin:0;color:var(--light);background:var(--bg);height:100vh;height:100dvh;overflow:hidden}button,select,input,textarea{font:inherit;color:inherit}button,select,summary,input{cursor:pointer}button,select,.zoom{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:.875rem;line-height:1.2;font-weight:550;padding:0 15px;height:40px;border:1px solid #34393f;background:var(--field);border-radius:9px;white-space:nowrap;transition:background .13s,border-color .13s,color .13s}button:hover,select:hover{background:#292f35;border-color:#485158}button:active{transform:translateY(1px)}button:disabled{opacity:.42;cursor:default}button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--green);outline-offset:2px}button.primary{color:#172210;background:var(--green);border-color:transparent;font-weight:700}button.primary:hover{background:#c9ff9d}
 i{display:inline-flex;align-items:center;justify-content:center}i svg{width:18px;height:18px;flex-shrink:0}h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.03em}h2{font-size:1.2rem}h3,summary{font-size:.92rem;font-weight:650;letter-spacing:-.012em}h3{margin-bottom:13px}small,.tiny,.plain{font-size:.78rem;color:var(--muted);font-weight:500}.row,header,summary,.under{display:flex;align-items:center;justify-content:space-between}.mobile,[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}header{height:var(--header);padding:0 25px;background:#121518;border-bottom:1px solid var(--line);position:relative;z-index:2}.brand,.top-tools,.viewtools,.nav,.guide,.seg,.features button,#mobileTools{display:flex;align-items:center}.brand{gap:11px;font-size:1.18rem;letter-spacing:-.045em;font-weight:850}.brand>svg{width:28px;height:32px}.brand em{font-style:normal;color:var(--green)}.brand small,.gallery small{padding:3px 6px;border-radius:5px;font-size:.75rem;letter-spacing:0;font-weight:550;background:#262a2e;color:#b1b8c0}.top-tools,.viewtools{gap:10px}main{display:grid;grid-template-columns:clamp(298px,24vw,350px) minmax(0,1fr);height:calc(100% - var(--header))}
@@ -38,12 +38,34 @@ dialog{background:var(--panel);color:var(--light);border:1px solid #39414b;paddi
 }
 @media(max-width:355px){.mainHeading h1{font-size: .88rem}.brand{font-size:.86rem}.brand>svg{width:20px}.top-tools button{padding:0 7px}}
 
+
+#tileIcon,.item canvas,.sampleSet canvas{image-rendering:pixelated;display:block;flex-shrink:0;box-shadow:0 0 0 1px #ffffff18;border-radius:4px}
+#tileIcon{width:20px;height:20px}
+#texDialog{width:min(440px,94vw);padding:21px}
+#texOptions{display:grid;gap:8px;margin:18px 0 21px}
+#texOptions button{height:67px;padding:8px 13px;justify-content:flex-start;background:#1e2227;gap:16px;text-align:left;overflow:hidden}
+#texOptions button[aria-pressed=true]{border-color:#a6e874;background:#223024;color:var(--green)}
+#texOptions button i{display:none;margin-left:auto}
+#texOptions button[aria-pressed=true] i{display:flex}
+#texOptions .modeText{display:grid;min-width:0;font-size:.95rem;gap:4px}
+#texOptions .modeText small{overflow:hidden;text-overflow:ellipsis;font-weight:450}
+.sampleSet{display:flex;gap:0;align-items:center}
+.sampleSet canvas{width:29px;height:33px;object-fit:cover;border-radius:0;box-shadow:none}
+.sampleSet canvas:first-child{border-radius:5px 0 0 5px}
+.sampleSet canvas:last-child{border-radius:0 5px 5px 0}
+#texDialog h3{margin:0 0 8px}#texDialog p{margin:7px 0 13px;line-height:1.45}#texDialog p.note{font-size:.8rem;margin:14px 0 0;color:#aab1ba}
+#loadTex{width:100%;height:43px}#packReport:not(:empty){display:block;font-size:.85rem;color:var(--green);margin-top:11px;line-height:1.45}
+#packReport.error{color:#ffb897}#unloadTex{margin-top:8px}#unloadTex:hover{color:#fdb598}
+@media(max-width:780px){#openTex span{display:none}#openTex{padding:0 8px}.top-tools{gap:5px}#tileIcon{width:19px;height:19px}.top-tools button{padding:0 8px}.brand{gap:6px}}
+@media(max-width:410px){#texDialog{padding:16px}.brand>svg{width:20px}.brand{font-size:.94rem}header{padding:0 10px}.top-tools button{font-size:.78rem}#texOptions button{gap:10px;padding:8px 11px}.sampleSet canvas{width:24px;height:30px}}
+@media(max-width:355px){.top-tools{gap:4px}.top-tools button{padding:0 6px}.brand{font-size:.82rem}header{padding:0 6px}#export i{display:none}}
+
 </style>
 </head>
 <body>
 <header>
- <div class="brand"><svg viewBox="0 0 34 36" aria-hidden="true"><path fill="#bcfb79" d="M17 0 33 8.5 17 17 1 8.5Z"/><path fill="#89cb4d" d="M0 10.5 16 19v17L0 27.5Z"/><path fill="#a8ee63" d="M18 19 34 10.5v17L18 36Z"/><path fill="#141a18" d="m8 14.7 4 2.2V23l-4-2.2ZM22 23v-6l4-2.3v6.2Z"/></svg><span>BUILDHUB <em>AI</em></span><small>v0.5</small></div>
- <div class="top-tools"><button id="openList" aria-label="Seznam bloků"><i data-icon="blocks"></i><span>Seznam bloků</span></button><button id="export" class="primary"><i data-icon="download"></i>Export .schem</button></div>
+ <div class="brand"><svg viewBox="0 0 34 36" aria-hidden="true"><path fill="#bcfb79" d="M17 0 33 8.5 17 17 1 8.5Z"/><path fill="#89cb4d" d="M0 10.5 16 19v17L0 27.5Z"/><path fill="#a8ee63" d="M18 19 34 10.5v17L18 36Z"/><path fill="#141a18" d="m8 14.7 4 2.2V23l-4-2.2ZM22 23v-6l4-2.3v6.2Z"/></svg><span>BUILDHUB <em>AI</em></span><small>v0.6</small></div>
+ <div class="top-tools"><button id="openTex" aria-label="Textury" title="Textury"><canvas id="tileIcon" width="20" height="20"></canvas><span>Textury</span></button><button id="openList" aria-label="Seznam bloků"><i data-icon="blocks"></i><span>Seznam bloků</span></button><button id="export" class="primary"><i data-icon="download"></i>Export .schem</button></div>
 </header>
 <main>
  <div id="backdrop"></div>
@@ -107,6 +129,21 @@ dialog{background:var(--panel);color:var(--light);border:1px solid #39414b;paddi
  </div>
 </main>
 <dialog id="dialog"><div class="row"><h2 id="modalTitle"></h2><button id="dismiss" class="tool" aria-label="Zavřít"><i data-icon="close"></i></button></div><div id="modalContent"></div></dialog>
+<dialog id="texDialog" aria-labelledby="texTitle">
+  <div class="row"><h2 id="texTitle">Textury bloků</h2><button class="tool" aria-label="Zavřít textury" id="closeTex"><i data-icon="close"></i></button></div>
+  <div id="texOptions">
+    <button data-visual="pixel"><span class="sampleSet"></span><span class="modeText">Pixelové <small>BUILDHUB · 16 × 16</small></span><i data-icon="check"></i></button>
+    <button data-visual="flat"><span class="sampleSet"></span><span class="modeText">Původní <small>Jednoduché barvy</small></span><i data-icon="check"></i></button>
+    <button data-visual="custom" hidden><span class="sampleSet"></span><span class="modeText">Vlastní balíček <small id="packLabel"></small></span><i data-icon="check"></i></button>
+  </div>
+  <h3>Minecraft Java Edition</h3>
+  <p>Vyber balíček textur ZIP nebo vlastní soubor verze hry JAR. Editor přečte jen podporované obrázky bloků. Chybějící povrchy doplní z pixelové sady.</p>
+  <input type="file" id="textureFile" accept=".zip,.jar,application/zip,application/java-archive" hidden>
+  <button id="loadTex"><i data-icon="blocks"></i>Načíst balíček</button>
+  <span id="packReport" role="status"></span>
+  <button class="plain" id="unloadTex" hidden>Odebrat vlastní balíček</button>
+  <p class="note">Textury se zpracují jen v tomto prohlížeči. Změna vzhledu nemění stavbu ani export .schem.</p>
+ </dialog>
 <div id="toast" role="status" hidden></div>
 <script>// Geometrie, náhled i export vycházejí ze stejného seznamu bloků.
 const materials={};
@@ -815,6 +852,322 @@ function buildFortress(g){
   }
 }
 
+// Vlastní pixelové povrchy. Malba je deterministická a nezávisí na návrhu.
+const textureMode={value:'pixel',revision:0,pack:null,label:''};
+const rawTiles=new Map(),paintTiles=new Map();
+const rgbParts=c=>[c>>16,(c>>>8)&255,c&255];
+const colorInt=(r,g,b)=>(clamp(Math.round(r),0,255)<<16)|(clamp(Math.round(g),0,255)<<8)|clamp(Math.round(b),0,255);
+function shift(c,a){
+  return colorInt((c>>16)+a,((c>>8)&255)+a,(c&255)+a);
+}
+function surfaceSheet(n){
+  const c=document.createElement('canvas');c.width=n;c.height=n;return c;
+}
+function makeTile(key,up){
+  const m=materials[key],type=m.texture;
+  let c=m.c;
+  const seed=Array.from(key).reduce((a,ch)=>Math.imul(a,31)+ch.charCodeAt(0)|0,1049);
+  const dice=randomizer(seed^123065),jitter=n=>dice(2*n+1)-n;
+  const tile=new Uint32Array(256),ink=(x,y,v)=>{tile[((y+16)&15)*16+((x+16)&15)]=v};
+  const get=(x,y)=>tile[(y&15)*16+(x&15)];
+  const all=fn=>{for(let y=0;y<16;y++)for(let x=0;x<16;x++)ink(x,y,fn(x,y))};
+  const rectangle=(x,y,w,h,col)=>{
+    for(let i=0;i<h;i++)for(let j=0;j<w;j++)ink(x+j,y+i,col);
+  };
+  function fleck(n,delta,length=2,thickness=1){
+    for(let i=0;i<n;i++){
+      const x=dice(16),y=dice(16);
+      rectangle(x,y,1+dice(length),1+dice(thickness),shift(get(x,y),jitter(delta)));
+    }
+  }
+  function masonry(rows,columns,groove,edge){
+    const rw=16/columns,rh=16/rows;
+    for(let row=0;row<rows;row++)for(let brick=0;brick<columns;brick++){
+      const x0=brick*rw+(row%2?rw/2:0),y0=row*rh,face=shift(c,jitter(10));
+      for(let x=0;x<rw;x++)for(let y=0;y<rh;y++){
+        const side=x===rw-1||y===rh-1?-groove:x===0||y===0?edge:x===rw-2||y===rh-2?-9:0;
+        ink(x+x0,y+y0,shift(face,side+jitter(7)));
+      }
+    }
+    fleck(26,12);
+  }
+  if(key==='cobble'){
+    const seeds=[];
+    for(let a=0;a<4;a++)for(let b=0;b<4;b++)seeds.push([4*a+dice(3),4*b+dice(3),jitter(19)]);
+    const f=(a,b)=>Math.min(Math.abs(a-b),16-Math.abs(a-b));
+    all((x,y)=>{
+      let best=500,near=501,q;
+      for(const pt of seeds){
+        const d=f(x,pt[0])**2+f(y,pt[1])**2;
+        if(d<best){near=best;best=d;q=pt}else near=Math.min(near,d);
+      }
+      return shift(0x858584,q[2]+jitter(8)+(near-best<3?-46:best<2?19:0));
+    });
+  }else if(key==='stonebrick'||key==='moss'||key==='brick'||key==='slate'||key==='teal'){
+    if(key==='stonebrick')c=0x9b9b99;
+    if(key==='brick')masonry(4,2,41,12);
+    else if(key==='slate')masonry(4,2,29,9);
+    else if(key==='teal')masonry(2,2,20,11);
+    else masonry(2,2,43,14);
+    if(key==='moss'){
+      for(let n=0;n<9;n++){
+        let x=dice(16),y=dice(16);
+        for(let i=0;i<10;i++){
+          ink(x,y,shift(0x647338,jitter(18)));x+=jitter(1);y+=jitter(1);
+        }
+      }
+    }
+  }else if(key==='basalt'||key==='stone'||key==='quartz'){
+    all((x,y)=>shift(c,jitter(4)+(x===0||y===0?9:x===15||y===15?-24:0)));
+    fleck(21,8,3,2);
+  }else if(key==='chalk'){
+    all((x,y)=>shift(c,jitter(6)+Math.floor(6*Math.cos((x-2*y)*.54))));
+    fleck(40,12,4,2);
+  }else if(type==='plank'&&key!=='hay'){
+    if(key==='oak'||key==='steps')c=0xbf9157;
+    if(key==='spruce')c=0x906039;
+    for(let row=0;row<4;row++){
+      const seam=[3,12,7,15][row],tone=shift(c,jitter(8));
+      for(let y=0;y<4;y++)for(let x=0;x<16;x++){
+        const lam=y===3?-37:x===seam?-31:y===0?13:0;
+        ink(x,4*row+y,shift(tone,lam+jitter(6)));
+      }
+      for(let k=0;k<6;k++){
+        const x=dice(16),y=row*4+1+dice(2);
+        rectangle(x,y,dice(4)+1,1,shift(tone,jitter(18)));
+      }
+      ink(seam-1,row*4+1,shift(tone,-21));
+    }
+  }else if(type==='log'){
+    const bark=key==='oaklog'||key==='beam';
+    if(up){
+      const heart=key==='oaklog'||key==='wood'?0xc8945b:0x98633e;
+      all((x,y)=>{
+        const r=Math.max(Math.abs(x-7.5),Math.abs(y-7.5)),ring=Math.floor(r);
+        return shift(ring===7&&bark?c:heart,(ring%2?10:-12)+jitter(8));
+      });
+      rectangle(7,7,2,2,shift(heart,-38));
+      for(let x=2;x<7;x++)ink(x,x+1,shift(heart,-30));
+    }else{
+      const tones=[-14,-6,9,15,-9,4,-21,6,16,-7,4,9,-11,-4,7,11];
+      all((x,y)=>shift(c,tones[x]*(bark?1.15:.6)+jitter(6)));
+      fleck(32,bark?19:9,1,6);
+      if(bark){rectangle(4,7,2,3,shift(c,-22));rectangle(3,8,1,2,shift(c,14))}
+    }
+  }else if(type==='grass'||key==='earth'||key==='trail'||key==='soil'){
+    if(type==='grass'&&up){
+      all(()=>shift(0x78af45,jitter(18)));fleck(48,13,2,2);
+    }else{
+      const dirt=type==='grass'||key==='earth'?0x876040:c;
+      all(()=>shift(dirt,jitter(20)));fleck(46,17,2,2);
+      for(let i=0;i<7;i++)ink(dice(16),dice(16),shift(0x97836f,jitter(16)));
+      if(type==='grass')for(let x=0;x<16;x++){
+        const n=[4,4,3,3,4,6,4,4,3,4,5,4,3,3,5,4][x];
+        for(let y=0;y<n;y++)ink(x,y,shift(0x75a944,jitter(14)-(y===n-1?20:0)));
+        ink(x,n,shift(dirt,-22));
+      }
+      if(key==='soil'&&up)all((x,y)=>shift(c,jitter(10)+(x%4===0?-16:6)));
+    }
+  }else if(type==='leaf'){
+    all(()=>shift(c,jitter(29)));
+    for(let n=0;n<43;n++){
+      const x=dice(16),y=dice(16),col=shift(c,jitter(24));
+      rectangle(x,y,2,2,col);ink(x,y,shift(col,18));ink(x+1,y+2,shift(col,-25));
+    }
+  }else if(type==='glass'){
+    const glint=key==='slit'?26:54;
+    all((x,y)=>shift(c,Math.floor((x-y)*.65)-8));
+    for(let i=0;i<16;i++){
+      ink(i,0,shift(c,glint));ink(0,i,shift(c,glint*.56));ink(15,i,shift(c,-32));ink(i,15,shift(c,-23));
+    }
+    for(let i=0;i<6;i++){
+      ink(i+2,8-i,shift(c,glint));ink(i+2,9-i,shift(c,glint*.72));
+      if(i<4)ink(i+9,13-i,shift(c,glint));
+    }
+  }else if(type==='water'){
+    all((x,y)=>shift(0x338fdd,Math.round(9*Math.cos(.785*(x+y))+9*Math.sin(.785*y))+jitter(5)));
+    for(let i=0;i<6;i++){
+      const x=dice(16),y=dice(16);rectangle(x,y,2+dice(3),1,0x68b9ec);rectangle(x+3,y+1,2,1,0x52aae8);
+    }
+  }else if(type==='light'){
+    all(()=>shift(0xf39234,jitter(32)));
+    for(let n=0;n<18;n++)rectangle(dice(16),dice(16),2+dice(4),2+dice(3),shift(0xffdf8b,jitter(21)));
+    rectangle(4,3,3,4,0xfff5c2);rectangle(8,9,4,4,0xffedb5);
+  }else if(type==='door'){
+    const upper=key.endsWith('upper');
+    all((x,y)=>shift(c,jitter(6)+(x%4===0?-11:5)));
+    for(const x of [0,14])rectangle(x,0,2,16,shift(c,-25));
+    for(const y of [0,13])rectangle(2,y,12,3,shift(c,-15));
+    if(upper)for(const x of [3,9])for(const y of [3,8]){
+      rectangle(x,y,4,4,0x372c25);rectangle(x+1,y+1,3,3,0x75939d);
+    }
+    else{rectangle(11,2,3,2,0xf3b84e);rectangle(4,4,6,8,shift(c,-13));rectangle(5,5,4,6,c)}
+  }else if(type==='rung'){
+    all(()=>shift(0x5e4433,jitter(7)));
+    for(const x of [1,13])rectangle(x,0,2,16,c);
+    for(let y=1;y<16;y+=4)rectangle(3,y,10,2,shift(c,16));
+  }else if(type==='crop'||key==='hay'){
+    all((x,y)=>shift(c,(x%3===0?-32:12)+jitter(16)));
+    fleck(35,21,2,3);
+    if(type==='crop'&&!up)for(let i=0;i<16;i++)rectangle(i,14-dice(4),1,2,0x96a140);
+  }else if(m.id.endsWith('_wool')){
+    all((x,y)=>shift(c,((x%4<2)===(y%4<2)?6:-6)+jitter(8)));fleck(32,9);
+  }else{
+    const rough=key==='clay'||key==='blue'?7:4;
+    all(()=>shift(c,jitter(rough)));fleck(22,rough,3,2);
+  }
+  const bytes=new Uint8ClampedArray(16*16*4);
+  tile.forEach((v,i)=>{bytes[4*i]=v>>16;bytes[4*i+1]=v>>8&255;bytes[4*i+2]=v&255;bytes[4*i+3]=255});
+  return {n:16,bytes};
+}
+function texName(k,top){
+  const m=materials[k],base=m.id.slice(10).split('[')[0];
+  const special={
+    grass:top?'grass_block_top':'grass_block_side',steps:'oak_planks',water:'water_still',
+    soil:top?'farmland_moist':'dirt',wheat:'wheat_stage7',lamp:top?'ochre_froglight_top':'ochre_froglight_side',
+    quartz:top?'quartz_block_top':'quartz_block_side',hay:top?'hay_block_top':'hay_block_side',
+    lower:'dark_oak_door_bottom',upper:'dark_oak_door_top',doorlower:'oak_door_bottom',doorupper:'oak_door_top'
+  };
+  return special[k]||(top&&m.texture==='log'?base+'_top':base);
+}
+const texNames=new Set([...Object.keys(materials).flatMap(k=>[texName(k,false),texName(k,true)]),'grass_block_side_overlay']);
+function tileBase(k,top){
+  const source=textureMode.value==='custom'?textureMode.pack:null;
+  const name=texName(k,top),id=k+'_'+name;
+  if(rawTiles.has(id))return rawTiles.get(id);
+  let result=makeTile(k,top);
+  if(source?.has(name)){
+    const tex=source.get(name),n=tex.n,src=tex.bytes,bytes=new Uint8ClampedArray(n*n*4);
+    const m=materials[k],under=rgbParts(m.c);
+    const overlay=k==='grass'&&!top?source.get('grass_block_side_overlay'):null;
+    const pigment=k==='grass'&&top?[121,180,69]:m.texture==='leaf'?under:k==='water'?[57,134,229]:null;
+    for(let i=0;i<n*n;i++){
+      const j=i*4,a=src[j+3]/255;
+      const mono=Math.abs(src[j]-src[j+1])+Math.abs(src[j+1]-src[j+2])<19;
+      const o=overlay?4*(Math.floor((i%n)*overlay.n/n)+Math.floor(Math.floor(i/n)*overlay.n/n)*overlay.n):0;
+      for(let t=0;t<3;t++){
+        const q=src[j+t]*(mono&&pigment?pigment[t]/180:1);
+        let v=q*a+under[t]*.82*(1-a);
+        if(overlay){
+          const alpha=overlay.bytes[o+3]/255;
+          v=v*(1-alpha)+alpha*overlay.bytes[o+t]*[.65,.96,.4][t];
+        }
+        bytes[j+t]=v;
+      }
+      bytes[j+3]=255;
+    }
+    result={n,bytes};
+  }
+  rawTiles.set(id,result);return result;
+}
+// Varianty jasu se sdílejí mezi všemi kostkami, i při otáčení náhledu.
+function tileAt(k,top,light){
+  const level=clamp(Math.round(light*16),4,22),id=k+'-'+(top?1:0)+'-'+level;
+  let tile=paintTiles.get(id);
+  if(tile)return tile;
+  const {n,bytes}=tileBase(k,top),t=level/16;
+  tile=surfaceSheet(n);
+  const ctx=tile.getContext('2d',{alpha:false}),img=ctx.createImageData(n,n);
+  const data=img.data;
+  for(let i=0;i<bytes.length;i+=4){
+    data[i]=bytes[i]*t+4*(1-t);data[i+1]=bytes[i+1]*t+8*(1-t);data[i+2]=bytes[i+2]*t+16*(1-t);data[i+3]=255;
+  }
+  ctx.putImageData(img,0,0);paintTiles.set(id,tile);return tile;
+}
+
+// Čteme jen obrazové soubory bloků z centrálního adresáře ZIP, žádný obsah se nespouští.
+function packCRC(bytes){
+  let c=0xffffffff;
+  for(const a of bytes){
+    c^=a;
+    for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0);
+  }
+  return (c^0xffffffff)>>>0;
+}
+async function scanPack(file){
+  const read=async (start,end)=>{
+    if(start<0||end>file.size||end<start)throw Error('Neplatná délka záznamu.');
+    return new DataView(await file.slice(start,end).arrayBuffer());
+  };
+  const last=await read(Math.max(0,file.size-65557),file.size);
+  let i=last.byteLength-22;
+  while(i>=0&&(last.getUint32(i,true)!==0x06054b50||i+22+last.getUint16(i+20,true)!==last.byteLength))i--;
+  if(i<0)throw Error('Vyber platný balíček ZIP nebo JAR.');
+  const count=last.getUint16(i+10,true),len=last.getUint32(i+12,true),offset=last.getUint32(i+16,true);
+  if(count===65535||len>16*1024*1024||offset+len>file.size)throw Error('Tento typ archivu není podporován. Zkus menší ZIP.');
+  const central=await read(offset,offset+len),decoder=new TextDecoder(),entries=new Map();
+  const c16=a=>central.getUint16(a,true),c32=a=>central.getUint32(a,true);
+  let ptr=0;
+  for(let n=0;n<count;n++){
+    if(ptr+46>len||c32(ptr)!==0x02014b50)throw Error('Adresář balíčku je poškozený.');
+    const size=c16(ptr+28),next=ptr+46+size+c16(ptr+30)+c16(ptr+32);
+    if(next>len)throw Error('Neúplný balíček.');
+    const path=decoder.decode(new Uint8Array(central.buffer,ptr+46,size)).toLowerCase().replaceAll('\\','/');
+    const hit=path.match(/(?:^|\/)assets\/minecraft\/textures\/blocks?\/([a-z0-9_]+)\.png$/);
+    if(hit&&texNames.has(hit[1])&&!(c16(ptr+8)&1)&&(!entries.has(hit[1])||path.startsWith('assets/'))){
+      const size=c32(ptr+24),compressed=c32(ptr+20),method=c16(ptr+10);
+      if(size>0&&size<=4194304&&compressed<=4194304&&(method===0||method===8))entries.set(hit[1],{size,compressed,method,crc:c32(ptr+16),start:c32(ptr+42)});
+    }
+    ptr=next;
+  }
+  if(!entries.size)throw Error('Chybí podporované PNG v assets/minecraft/textures/block/. Vyber balíček pro Java Edition.');
+  return {entries,read};
+}
+async function unzipTile(entry,read){
+  const {start,size,compressed,method,crc}=entry;
+  const header=await read(start,start+30);
+  if(header.getUint32(0,true)!==0x04034b50)throw Error('Poškozené záhlaví.');
+  const begin=start+30+header.getUint16(26,true)+header.getUint16(28,true);
+  const raw=await read(begin,begin+compressed);
+  let bytes=new Uint8Array(raw.buffer);
+  if(method===8){
+    const reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+    const out=new Uint8Array(size);
+    let at=0;
+    for(;;){
+      const {done,value}=await reader.read();
+      if(done)break;
+      if(at+value.length>size){await reader.cancel();throw Error('Nesouhlasí velikost textury.')}
+      out.set(value,at);at+=value.length;
+    }
+    if(at!==size)throw Error('Neúplný obrázek.');
+    bytes=out;
+  }
+  if(bytes.length!==size||packCRC(bytes)!==crc)throw Error('Neplatná kontrolní hodnota obrázku.');
+  return bytes;
+}
+async function pngSurface(bytes){
+  if(bytes.length<33)throw Error('Neúplné PNG.');
+  const header=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+  if(header.getUint32(0)!==0x89504e47||header.getUint32(4)!==0x0d0a1a0a||header.getUint32(12)!==0x49484452)throw Error('Neplatné PNG.');
+  const w=header.getUint32(16),h=header.getUint32(20);
+  if(!w||w>2048||!h||h>32768||w*h>4194304)throw Error('Příliš velká textura.');
+  const n=Math.min(32,w,h);
+  const src=URL.createObjectURL(new Blob([bytes],{type:'image/png'}));
+  try{
+    const img=new Image();img.src=src;await img.decode();
+    const c=surfaceSheet(n),ctx=c.getContext('2d',{willReadFrequently:true});
+    ctx.imageSmoothingEnabled=n<w;
+    ctx.drawImage(img,0,0,Math.min(w,h),Math.min(w,h),0,0,n,n);
+    return {n,bytes:ctx.getImageData(0,0,n,n).data};
+  }finally{URL.revokeObjectURL(src)}
+}
+async function importPack(file,progress){
+  const {entries,read}=await scanPack(file);
+  const pack=new Map();let total=0,bad=0;
+  for(const [name,item] of entries){
+    total+=item.size;
+    if(total>64*1024*1024)throw Error('Vybrané textury přesahují 64 MB. Zkus menší balíček.');
+    try{
+      const data=await unzipTile(item,read);
+      pack.set(name,await pngSurface(data));
+    }catch{bad++}
+    progress(pack.size+bad,entries.size);
+  }
+  if(!pack.size||pack.size===1&&pack.has('grass_block_side_overlay'))throw Error('Obrázky se nepodařilo načíst. Zkus jiný ZIP nebo aktuální prohlížeč.');
+  return {pack,bad};
+}
+
 // Ortografická kamera. Při otočení vybíráme vždy jen přivrácené plochy.
 const dark={grass:0x835b40}, shadeCache=new Map();
 function tint(c,q){
@@ -896,6 +1249,12 @@ function draw(canvas,b,v,small=false,fast=false){
     ctx.lineTo(x+dx+ex,y+dy+ey);ctx.lineTo(x+ex,y+ey);ctx.closePath();ctx.fill();
     if(stroke){ctx.lineWidth=v.wire?.85:.64;ctx.strokeStyle=v.wire?'rgba(13,20,29,.67)':col;ctx.stroke()}
   }
+  const textured=textureMode.value!=='flat';
+  const unit=size*dpr;
+  if(textured){
+    ctx.imageSmoothingEnabled=unit<14||small;
+    ctx.imageSmoothingQuality='low';
+  }
   const detail=!fast&&!small&&size>6;
   function paint(o,x,y,dx,dy,ex,ey,lit,top,axis){
     const t=o.t,ink=top?o.c:dark[t]||o.c;
@@ -903,6 +1262,22 @@ function draw(canvas,b,v,small=false,fast=false){
     const color=ink;
     let q=t==='glass'&&!top?f*(.93+.09*(o.y%5)):f;
     if(t==='water')q=1+((o.x+o.z)%4)*.03;
+    if(textured){
+      // Afinní mapování každé stěny zachovává měřítko 1 dlaždice na 1 blok.
+      // Při pohledu z opačné strany zůstává dřevo svislé a dveře mají správný směr.
+      if(!top&&(axis===0?sx>0:sz<0)){x+=dx;y+=dy;dx=-dx;dy=-dy}
+      const tile=tileAt(o.k,top,q);
+      const bleed=Math.min(.22,.42/Math.max(1,unit));
+      ctx.setTransform(dx*dpr,dy*dpr,ex*dpr,ey*dpr,x*dpr,y*dpr);
+      ctx.drawImage(tile,-bleed,-bleed,1+2*bleed,1+2*bleed);
+      if(v.wire){
+        ctx.setTransform(dpr,0,0,dpr,0,0);
+        ctx.strokeStyle='rgba(8,16,24,.75)';ctx.lineWidth=.85;
+        ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+dx,y+dy);
+        ctx.lineTo(x+dx+ex,y+dy+ey);ctx.lineTo(x+ex,y+ey);ctx.closePath();ctx.stroke();
+      }
+      return;
+    }
     quad(x,y,dx,dy,ex,ey,tint(color,q),true);
     if(!detail)return;
     const mark=(u,v,w,h,col)=>quad(x+u*dx+v*ex,y+u*dy+v*ey,w*dx,w*dy,h*ex,h*ey,col);
@@ -941,6 +1316,7 @@ function draw(canvas,b,v,small=false,fast=false){
     if(o.ty)paint(o,x,y,ux,uy,vx,vy,1.085*o.hi,true,0);
   }
 
+  ctx.setTransform(dpr,0,0,dpr,0,0);
   if(overhead&&b.p.f>1){
     const {X,Z}=b.plan,[x,z]=pos(X+1,0,Z+2);
     ctx.save();ctx.translate(x,z);ctx.scale(size,size);
@@ -1128,7 +1504,7 @@ function gallery(rebuild=false){
     btn.setAttribute('aria-label','Návrh '+p.id+' · '+btn.title);
     pressed(btn,active);
     const thumb=btn.querySelector('canvas');
-    const mark=[thumb.clientWidth,thumb.clientHeight,JSON.stringify(p)].join('/');
+    const mark=[textureMode.revision,thumb.clientWidth,thumb.clientHeight,JSON.stringify(p)].join('/');
     if(thumb._stamp!==mark){
       draw(thumb,active?model:createModel(p),{...defaultView(),zoom:.90},true);thumb._stamp=mark;
     }
@@ -1230,8 +1606,9 @@ function showHelp(){modal('Textové zadání','<p>Popiš styl, šířku a hloubk
 $('help').onclick=showHelp;
 $('openList').onclick=()=>{
   const stacks=(k,n)=>n>=64&&!['water','wheat','soil'].includes(k)?'<small>'+Math.floor(n/64)+' × 64'+(n%64?' + '+n%64:'')+'</small>':'';
-  const rows=Array.from(model.counts).sort((a,b)=>b[1]-a[1]).map(([k,n])=>'<div class="item"><i style="background:'+tint(materials[k].c,1)+'"></i>'+materials[k].label+'<b>'+number(n)+stacks(k,n)+'</b></div>').join('');
+  const rows=Array.from(model.counts).sort((a,b)=>b[1]-a[1]).map(([k,n])=>'<div class="item"><canvas width="24" height="24" data-block="'+k+'"></canvas>'+materials[k].label+'<b>'+number(n)+stacks(k,n)+'</b></div>').join('');
   modal('Seznam bloků','<p>'+titles[state.style]+' · '+number(model.blocks.size)+' obsazených polí včetně pozemku. Dveře jsou v seznamu po kusech, voda po zdrojových blocích.</p>'+rows+'<p>Export zahrnuje všechna podlaží. Formát Sponge Schematic v2 pro Minecraft Java Edition.</p>');
+  $('modalContent').querySelectorAll('[data-block]').forEach(x=>previewTexture(x,x.dataset.block,textureMode.value));
 };
 
 let raf=0,settleTimer;
@@ -1239,7 +1616,7 @@ function queuePaint(){
   if(!raf)raf=requestAnimationFrame(()=>{raf=0;paint(true)});
   clearTimeout(settleTimer);settleTimer=setTimeout(()=>paint(),115);
 }
-function zoomTo(z){view.zoom=clamp(z,.55,2.4);syncView();queuePaint()}
+function zoomTo(z){view.zoom=clamp(z,.55,4);syncView();queuePaint()}
 $('minus').onclick=()=>zoomTo(view.zoom/1.16);
 $('plus').onclick=()=>zoomTo(view.zoom*1.16);
 $('scale').onclick=()=>zoomTo(1);
@@ -1272,8 +1649,112 @@ canvas.onkeydown=e=>{
   else return;
   e.preventDefault();queuePaint();
 };
-$('prompt').value=state.text;refresh(true);
+$('prompt').value=state.text;
 let resizeTimer;
 new ResizeObserver(()=>{paint();clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{stylePreviews();const scroll=$('gallery').scrollLeft;gallery(true);$('gallery').scrollLeft=scroll;navState()},120)}).observe($('scene'));
+
+const textureKey='buildhub.texture.v1',customKey='buildhub.pack.v1';
+function saveLocalPack(pack,label){
+  const textures=Array.from(pack,([k,{n,bytes}])=>[k,n,btoa(String.fromCharCode(...bytes))]);
+  try{localStorage.setItem(customKey,JSON.stringify({label,textures}));return true}
+  catch{try{localStorage.removeItem(customKey)}catch{}return false}
+}
+function startTextures(){
+  try{
+    const pref=localStorage.getItem(textureKey),raw=localStorage.getItem(customKey);
+    if(raw&&raw.length<=700000){
+      const data=JSON.parse(raw),pack=new Map();
+      for(const [k,n,png] of data.textures){
+        if(!texNames.has(k)||!Number.isInteger(n)||n<1||n>32||typeof png!=='string')continue;
+        const value=atob(png);
+        if(value.length===4*n*n)pack.set(k,{n,bytes:Uint8ClampedArray.from(value,c=>c.charCodeAt(0))});
+      }
+      if(pack.size){textureMode.pack=pack;textureMode.label=String(data.label||'Java Edition').slice(0,100)}
+    }
+    if(pref==='flat'||pref==='custom'&&textureMode.pack)textureMode.value=pref;
+  }catch{}
+}
+function previewTexture(canvas,key,mode){
+  const ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;
+  const w=canvas.width,h=canvas.height;
+  if(mode==='flat'){
+    ctx.fillStyle=tint(materials[key].c,1);ctx.fillRect(0,0,w,h);
+  }else if(mode===textureMode.value){
+    ctx.drawImage(tileAt(key,false,1),0,0,w,h);
+  }else{
+    const save=textureMode.value;
+    textureMode.value=mode;
+    const tmp=rawTiles.get(key+'_'+texName(key,false));
+    rawTiles.delete(key+'_'+texName(key,false));
+    const {bytes,n}=tileBase(key,false);
+    const tile=surfaceSheet(n),tileCtx=tile.getContext('2d');
+    tileCtx.putImageData(new ImageData(bytes,n,n),0,0);
+    ctx.drawImage(tile,0,0,w,h);
+    const id=key+'_'+texName(key,false);
+    if(tmp)rawTiles.set(id,tmp);else rawTiles.delete(id);
+    textureMode.value=save;
+  }
+}
+function refreshPicker(){
+  const {value,pack,label}=textureMode;
+  $('packLabel').textContent=pack?label+' · '+pack.size+' PNG':'';
+  $('unloadTex').hidden=!pack;
+  document.querySelectorAll('[data-visual]').forEach(option=>{
+    const mode=option.dataset.visual;
+    option.hidden=mode==='custom'&&!pack;
+    pressed(option,mode===value);
+    const strip=option.querySelector('.sampleSet');
+    strip.replaceChildren();
+    if(option.hidden)return;
+    for(const k of ['grass','oak','stonebrick']){
+      const sample=surfaceSheet(32);previewTexture(sample,k,mode);strip.append(sample);
+    }
+  });
+  previewTexture($('tileIcon'),'grass',value);
+}
+function setTextures(value){
+  if(value==='custom'&&!textureMode.pack)return;
+  textureMode.value=value;textureMode.revision++;
+  rawTiles.clear();paintTiles.clear();
+  try{localStorage.setItem(textureKey,value)}catch{}
+  refreshPicker();paint();gallery();stylePreviews();
+}
+function packStatus(msg,error=false){
+  $('packReport').classList.toggle('error',error);
+  $('packReport').textContent=msg;
+}
+$('openTex').onclick=()=>{if(!$('loadTex').disabled)packStatus('');refreshPicker();$('texDialog').showModal()};
+$('closeTex').onclick=()=>$('texDialog').close();
+$('texDialog').onclick=e=>{
+  if(e.target!==$('texDialog'))return;
+  const r=e.target.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();
+};
+document.querySelectorAll('[data-visual]').forEach(b=>b.onclick=()=>{
+  setTextures(b.dataset.visual);$('texDialog').close();
+});
+$('loadTex').onclick=()=>$('textureFile').click();
+$('unloadTex').onclick=()=>{
+  textureMode.pack=null;textureMode.label='';
+  try{localStorage.removeItem(customKey)}catch{}
+  setTextures(textureMode.value==='custom'?'pixel':textureMode.value);
+  packStatus('Vlastní balíček byl odebrán.');
+};
+$('textureFile').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  e.target.value='';$('loadTex').disabled=true;$('unloadTex').disabled=true;
+  const report=(msg,error=false)=>{packStatus(msg,error);if(!$('texDialog').open)notifyUser(msg)};
+  try{
+    packStatus('Hledám textury bloků…');
+    const {pack,bad}=await importPack(file,(n,total)=>packStatus('Načítám obrázky '+n+' / '+total));
+    textureMode.pack=pack;textureMode.label=file.name.replace(/\.(zip|jar)$/i,'').slice(0,96);
+    const stored=saveLocalPack(pack,textureMode.label);
+    setTextures('custom');
+    report('Načteno '+pack.size+' PNG.'+(bad?' Přeskočeno '+bad+'.':'')+(stored?' Balíček je uložený v tomto prohlížeči.':' Balíček platí do zavření stránky.'));
+  }catch(err){
+    report(err.message||'Načtení se nezdařilo.',true);
+  }finally{$('loadTex').disabled=false;$('unloadTex').disabled=false}
+};
+startTextures();refreshPicker();refresh(true);
 </script>
 </body></html>
