@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111417">
-<title>BUILDHUB AI · Generátor staveb v0.6</title>
+<title>BUILDHUB AI · Generátor staveb v0.7</title>
 <style>:root{color-scheme:dark;--bg:#101215;--panel:#16191d;--line:#2c3036;--muted:#a4aab3;--green:#b1f578;--soft:#253326;--light:#f4f6f7;--field:#1e2227;--header:68px;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px}
 *{box-sizing:border-box}body{margin:0;color:var(--light);background:var(--bg);height:100vh;height:100dvh;overflow:hidden}button,select,input,textarea{font:inherit;color:inherit}button,select,summary,input{cursor:pointer}button,select,.zoom{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:.875rem;line-height:1.2;font-weight:550;padding:0 15px;height:40px;border:1px solid #34393f;background:var(--field);border-radius:9px;white-space:nowrap;transition:background .13s,border-color .13s,color .13s}button:hover,select:hover{background:#292f35;border-color:#485158}button:active{transform:translateY(1px)}button:disabled{opacity:.42;cursor:default}button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--green);outline-offset:2px}button.primary{color:#172210;background:var(--green);border-color:transparent;font-weight:700}button.primary:hover{background:#c9ff9d}
 i{display:inline-flex;align-items:center;justify-content:center}i svg{width:18px;height:18px;flex-shrink:0}h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.03em}h2{font-size:1.2rem}h3,summary{font-size:.92rem;font-weight:650;letter-spacing:-.012em}h3{margin-bottom:13px}small,.tiny,.plain{font-size:.78rem;color:var(--muted);font-weight:500}.row,header,summary,.under{display:flex;align-items:center;justify-content:space-between}.mobile,[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}header{height:var(--header);padding:0 25px;background:#121518;border-bottom:1px solid var(--line);position:relative;z-index:2}.brand,.top-tools,.viewtools,.nav,.guide,.seg,.features button,#mobileTools{display:flex;align-items:center}.brand{gap:11px;font-size:1.18rem;letter-spacing:-.045em;font-weight:850}.brand>svg{width:28px;height:32px}.brand em{font-style:normal;color:var(--green)}.brand small,.gallery small{padding:3px 6px;border-radius:5px;font-size:.75rem;letter-spacing:0;font-weight:550;background:#262a2e;color:#b1b8c0}.top-tools,.viewtools{gap:10px}main{display:grid;grid-template-columns:clamp(298px,24vw,350px) minmax(0,1fr);height:calc(100% - var(--header))}
@@ -64,7 +64,7 @@ dialog{background:var(--panel);color:var(--light);border:1px solid #39414b;paddi
 </head>
 <body>
 <header>
- <div class="brand"><svg viewBox="0 0 34 36" aria-hidden="true"><path fill="#bcfb79" d="M17 0 33 8.5 17 17 1 8.5Z"/><path fill="#89cb4d" d="M0 10.5 16 19v17L0 27.5Z"/><path fill="#a8ee63" d="M18 19 34 10.5v17L18 36Z"/><path fill="#141a18" d="m8 14.7 4 2.2V23l-4-2.2ZM22 23v-6l4-2.3v6.2Z"/></svg><span>BUILDHUB <em>AI</em></span><small>v0.6</small></div>
+ <div class="brand"><svg viewBox="0 0 34 36" aria-hidden="true"><path fill="#bcfb79" d="M17 0 33 8.5 17 17 1 8.5Z"/><path fill="#89cb4d" d="M0 10.5 16 19v17L0 27.5Z"/><path fill="#a8ee63" d="M18 19 34 10.5v17L18 36Z"/><path fill="#141a18" d="m8 14.7 4 2.2V23l-4-2.2ZM22 23v-6l4-2.3v6.2Z"/></svg><span>BUILDHUB <em>AI</em></span><small>v0.7</small></div>
  <div class="top-tools"><button id="openTex" aria-label="Textury" title="Textury"><canvas id="tileIcon" width="20" height="20"></canvas><span>Textury</span></button><button id="openList" aria-label="Seznam bloků"><i data-icon="blocks"></i><span>Seznam bloků</span></button><button id="export" class="primary"><i data-icon="download"></i>Export .schem</button></div>
 </header>
 <main>
@@ -86,6 +86,7 @@ dialog{background:var(--panel);color:var(--light);border:1px solid #39414b;paddi
    <section>
     <h3>Doplňky</h3>
     <div class="features">
+     <button id="details" title="Přidat architektonické detaily i do exportu"><i data-icon="facade"></i>Detaily stavby<span></span></button>
      <button id="porch"><i data-icon="balcony"></i>Zápraží<span></span></button>
      <button id="chimney"><i data-icon="smoke"></i>Komín<span></span></button>
      <button id="farm"><i data-icon="leaf"></i>Políčko<span></span></button>
@@ -465,7 +466,7 @@ function preset(style){
   if(!cfg)return {...initial,style,...defaults[style]};
   const {w,d,f,wall,floor,roof}=cfg;
   return {...initial,style,w,d,f,wall,floor,roof,garage:false,pool:false,balcony:style==='survival',
-    porch:true,farm:style==='survival',chimney:style==='survival',moat:true,turrets:true,flags:true,flagColor:'crimson'};
+    details:true,porch:true,farm:style==='survival',chimney:style==='survival',moat:true,turrets:true,flags:true,flagColor:'crimson'};
 }
 function fit(p){
   const [w,W,d,D,F]=limitsFor(p.style);
@@ -516,6 +517,7 @@ function generateSurvival(p){
       const y=1+f*5;
       if(i>=3)put(x+i,y+5,z+2,null);
       put(x+i,y+i,z+2,'steps');
+      if(p.details!==false&&i>=2)put(x+i,y+i-1,z+2,slope('spruce',3,true));
     }
   }
   function pine(x,z,height){
@@ -531,8 +533,14 @@ function generateSurvival(p){
   }
   // S vodou je dno o jeden blok pod povrchem. Suché modely posuneme na nulu.
   box(0,1,0,W-1,1,D-1,'grass');
-  const g={p,W,D,F,plan,put,at,box,door,stairs,pine,rand};
+  const rails=[];
+  const rail=(x,y,z)=>{put(x,y,z,'rail0');rails.push([x,y,z])};
+  const g={p,W,D,F,plan,put,at,box,door,stairs,pine,rand,rail,rails};
   if(p.style==='castle')buildFortress(g);else buildLodge(g);
+  if(p.details!==false){
+    if(p.style==='castle')finishCastle(g);else finishLodge(g);
+    finalizeRails(g);
+  }
   const wet=p.style==='castle'?p.moat:p.farm;
   if(wet){
     for(let x=0;x<W;x++)for(let z=0;z<D;z++)if(!at(x,0,z))put(x,0,z,'earth');
@@ -541,7 +549,7 @@ function generateSurvival(p){
   for(const [idx,id] of blocks){
     H=Math.max(H,Math.floor(idx/(W*D))+1);
     if(id==='doorupper')continue;
-    const k=id==='ladderN'?'ladder':id;
+    const k=id==='ladderN'?'ladder':(materials[id].group||id);
     counts.set(k,(counts.get(k)||0)+1);
   }
   return {p,W,D,H,blocks,at,counts,plan,entry:plan.entry??plan.mid,ground:wet?0:1};
@@ -609,7 +617,8 @@ function buildLodge(g){
       box(entry-3,y+4,nose+1,entry+3,y+4,nose+3,trim);
     }
   }
-  if(p.roofType==='flat'){
+  if(p.details!==false)lodgeRoof(g);
+  else if(p.roofType==='flat'){
     for(let x=X;x<=right;x++)box(x-1,top,Z-1,x+1,top,extent(x)+1,roof);
   }else if(starter)gable(X,right,Z,front,top,pitch);
   else{
@@ -626,7 +635,7 @@ function buildLodge(g){
   }
   // Přistávací plocha i průchod zůstávají volné v každém podlaží.
   stairs(X,Z);
-  if(p.chimney){
+  if(p.chimney&&p.details===false){
     const x=starter?right-2:(offset===0?right-2:X+2),z=Z+Math.floor(dd*.43);
     const h=top+(p.roofType==='flat'?2:starter?Math.ceil(3/pitch)+2:Math.ceil(dd/4)+2);
     box(x,top,z,x+(starter?0:1),h,z,stone);box(x,h+1,z,x+(starter?0:1),h+1,z,'basalt');
@@ -755,7 +764,8 @@ function buildFortress(g){
     for(let j=-r+1;j<r;j++)for(const dir of [-1,1]){
       put(cx+j,h,cz+(r+1)*dir,dark);put(cx+(r+1)*dir,h,cz+j,dark);
     }
-    if(peak){
+    if(p.details!==false){towerCrown(g,cx,cz,h,r,peak,i,flag)}
+    else if(peak){
       let y=h+1;
       for(let width=r+1;width>=0;width--){
         const layers=width===r+1?1:width===0?2:width%2===1?2:1;
@@ -819,7 +829,8 @@ function buildFortress(g){
   stairs(X,Z);
   box(X-1,top,Z-1,x2+1,top,z2+1,dark);
   let spire=top;
-  if(p.roofType==='flat'||p.roofType==='auto'&&p.kind===2){
+  if(p.details!==false){keepRoof(g,flag)}
+  else if(p.roofType==='flat'||p.roofType==='auto'&&p.kind===2){
     box(X,top,Z,x2,top,z2,p.roof);
     for(let x=X;x<=x2;x++)for(let z=Z;z<=z2;z++)if(x===X||x===x2||z===Z||z===z2){
       put(x,top+1,z,base);if((x+z)%2===0)put(x,top+2,z,base);
@@ -831,7 +842,7 @@ function buildFortress(g){
       spire=y;
     }
   }
-  flag(center,spire+1,Math.floor((Z+z2)/2),4);
+  if(p.details===false)flag(center,spire+1,Math.floor((Z+z2)/2),4);
   if(p.flags&&F>=2){
     for(const x of [X+1,x2-1]){
       box(x,top-4,z2+1,x,top-1,z2+1,cloth);put(x,top-2,z2+1,'gold');
@@ -852,6 +863,616 @@ function buildFortress(g){
   }
 }
 
+// Každá orientace má vlastní stav pro export, v seznamu materiálů se počítá společně.
+define('flowering','flowering_azalea_leaves[persistent=true]','Kvetoucí azalkové listí',0x5d9137,'leaf');
+const trimBlocks={
+ oak:['oak','Dubové','Dubový'],spruce:['spruce','Smrkové','Smrkový'],
+ darkoak:['dark_oak','Tmavé dubové','Tmavý dubový'],slate:['deepslate_tile','Břidlicové','Břidlicový'],
+ stonebrick:['stone_brick','Kamenné cihlové','Kamenný cihlový'],brick:['brick','Cihlové','Cihlový'],
+ cobble:['cobblestone','Dlažební','Dlažební'],teal:['dark_prismarine','Prismarinové','Prismarinový']
+};
+const directions=['north','east','south','west'],movements=[[0,-1],[1,0],[0,1],[-1,0]];
+function shapeDef(k,id,label,base,group,parts,more={}){
+  const m=materials[base];
+  define(k,id,label,m.c,m.texture);
+  Object.assign(materials[k],{base,group,parts},more);
+}
+const halfBox=(dir,l,r)=>[[0,l,0,1,r,.5],[.5,l,0,1,r,1],[0,l,.5,1,r,1],[0,l,0,.5,r,1]][dir];
+function stepParts(dir,inv){
+ return inv?[halfBox(dir,0,.5),[0,.5,0,1,1,1]]:[[0,0,0,1,.5,1],halfBox(dir,.5,1)];
+}
+const shapeKey=(base,dir,inv=false)=>'st_'+base+dir+(inv?'i':'');
+const halfKey=(base,high=false)=>'sl_'+base+(high?'u':'');
+materials.steps.parts=stepParts(1,false);
+for(const [k,[id,pl,sg]] of Object.entries(trimBlocks)){
+ for(const high of [false,true]){
+   shapeDef(halfKey(k,high),id+'_slab[type='+(high?'top':'bottom')+',waterlogged=false]',sg+' půlblok',k,halfKey(k),[[0,high?.5:0,0,1,high?1:.5,1]]);
+   directions.forEach((face,dir)=>{
+      shapeDef(shapeKey(k,dir,high),id+'_stairs[facing='+face+',half='+(high?'top':'bottom')+',shape=straight,waterlogged=false]',pl+' schody',k,k==='oak'?'steps':shapeKey(k,0),stepParts(dir,high));
+   });
+ }
+}
+for(const k of ['beam','oaklog'])for(const axis of ['x','z']){
+ shapeDef(k+axis,materials[k].id.slice(10)+'[axis='+axis+']',materials[k].label,k,k,null,{axis});
+}
+for(const k of ['doorupper','doorlower','upper','lower'])materials[k].parts=[[0,0,.8125,1,1,1]];
+materials.ladder.parts=[[0,0,0,1,1,.125]];
+materials.ladderN.parts=[[0,0,.875,1,1,1]];
+const woodPost=[.375,0,.375,.625,1,.625];
+function railShape(mask){
+ const q=[woodPost];
+ for(let d=0;d<4;d++)if(mask&(1<<d)){
+   for(const a of [.375,.75]){
+     q.push([[.4375,a,0,.5625,a+.1875,.375],[.625,a,.4375,1,a+.1875,.5625],[.4375,a,.625,.5625,a+.1875,1],[0,a,.4375,.375,a+.1875,.5625]][d]);
+   }
+ }
+ return q;
+}
+for(let n=0;n<16;n++){
+ const bits=directions.map((d,i)=>d+'='+!!(n&(1<<i)));
+ shapeDef('rail'+n,'spruce_fence['+bits.join(',')+',waterlogged=false]','Smrkový plot','spruce','rail0',railShape(n));
+}
+directions.forEach((face,dir)=>{
+ const v=.8125;
+ const panel=[[0,0,v,1,1,1],[0,0,0,1-v,1,1],[0,0,0,1,1,1-v],[v,0,0,1,1,1]][dir];
+ shapeDef('shutter'+dir,'spruce_trapdoor[facing='+face+',half=bottom,open=true,powered=false,waterlogged=false]','Smrkový poklop','spruce','shutter0',[panel]);
+});
+function lantern(hang){
+ const off=hang?3/16:0;
+ const parts=[
+  [.31,off,.31,.69,off+.10,.69,'ironwork'],
+  [.32,off+.1,.32,.68,off+.4,.68,'glow'],
+  [.31,off+.4,.31,.69,off+.5,.69,'ironwork'],
+  [.4,off+.5,.4,.6,off+.6,.6,'ironwork'],
+  [.46,off+.6,.46,.54,hang?1:.8,.54,'ironwork']
+ ];
+ shapeDef(hang?'pendant':'lantern','lantern[hanging='+hang+',waterlogged=false]','Lucerna','glow','lantern',parts);
+}
+define('ironwork','iron_block','Železo',0x383641);
+lantern(false);lantern(true);
+function finalizeRails(g){
+ const {at,put,W,D}=g;
+ for(const [x,y,z] of g.rails){
+  if(at(x,y,z)!=='rail0')continue;
+  const mask=movements.reduce((b,[dx,dz],i)=>{
+    const m=materials[at(x+dx,y,z+dz)];
+    return m&&(m.group==='rail0'||!m.parts&&m.texture!=='leaf'&&m.texture!=='water'&&m.texture!=='glass')?b|(1<<i):b;
+  },0);
+  put(x,y,z,'rail'+mask);
+ }
+}
+
+
+// Rozšířená architektura. Volba jednoduché stavby ponechá původní plán z v0.6.
+const slope=(m,dir,inv=false)=>trimBlocks[m]?shapeKey(m,dir,inv):m;
+const slab=(m,high=false)=>trimBlocks[m]?halfKey(m,high):m;
+const capWood=p=>p.roof==='darkoak'?'spruce':'darkoak';
+function lodgeRoof(g){
+ const {p,W,D,F,plan,put,at,box}=g;
+ const {X,Z,ww,dd,wing,offset,entry,nose}=plan;
+ const starter=!wing,front=Z+dd-1,right=X+ww-1,L=X+offset,R=L+wing-1;
+ const top=5*F+1,edge=capWood(p),log=starter?'oaklog':'beam',glass=starter?'pane':'glass';
+ const extent=x=>x<X||x>right?0:x>=L&&x<=R?nose:front;
+ const inside=(x,z)=>z>=Z&&z<=extent(x);
+ const face=(x,z)=>inside(x,z)&&movements.some(([dx,dz])=>!inside(x+dx,z+dz));
+ const material=p.roof,flat=p.roofType==='flat';
+ // Horní obálka dvou střech uzavře i úžlabí nad společnou místností.
+ function profile(x,z){
+   const wingSide=x>=L-1&&x<=R+1&&z>=front-Math.floor(wing/2)&&z<=nose+1;
+   const body=x>=X-1&&x<=right+1&&z>=Z-1&&z<=front+1;
+   if(!body&&!wingSide)return;
+   if(flat)return {y:top,m:material,under:edge};
+   const gable=(v,a,b,rim,side,speed)=>{
+     const n=Math.min(v-a+1,b+1-v),peak=Math.floor((b-a+2)/2);
+     const rise=Math.floor(n*speed),ridge=n===peak;
+     const dir=side?(v<(a+b)/2?1:3):(v<(a+b)/2?2:0);
+     const base=rim||ridge||n===0?edge:material;
+     const level=n>0&&Math.floor((n-1)*speed)===rise;
+     return {y:top+rise,under:rim?edge:material,m:ridge?slab(base):level&&n>0?base:slope(base,dir),ridge,dir,n,rim};
+   };
+   if(starter)return gable(x,X,right,z===Z-1||z===front+1,true,p.kind===2||p.kind===4?.72:1);
+   const main=body&&gable(z,Z,front,x===X-1||x===right+1,false,dd>19?.62:dd>14||p.kind%3===0?.75:1);
+   const cross=wingSide&&gable(x,L,R,z===nose+1,true,1);
+   return !main||(cross&&cross.y>main.y)||cross&&z>front&&cross.y===main.y?cross:main;
+ }
+ for(let x=X-1;x<=right+1;x++)for(let z=Z-1;z<=nose+1;z++){
+   const sheet=profile(x,z);if(!sheet)continue;
+   const {y,m,under,ridge,rim}=sheet;
+   if(face(x,z)){
+     const a=z===Z||z===extent(x),v=a?x:z;
+     const middle=a?(starter?(X+right)/2:(L+R)/2):(Z+front)/2;
+     const d=Math.abs(v-middle);
+     for(let i=top;i<y;i++){
+       let k=starter?(p.wall==='oak'?'wood':p.wall):p.wall;
+       if(i===top||i===y-1||d<.5||d===2||d===2.5)k=i===top?log+(a?'x':'z'):log;
+       else if(i<=top+2&&d<=1.5&&i<=y-2)k=glass;
+       put(x,i,z,k);
+     }
+   }else if(!flat&&y>top)put(x,y-1,z,under);
+   put(x,y,z,m);
+   if(flat&&!inside(x,z)){
+     put(x,top+1,z,slab(edge));
+     put(x,top,z,log+(z===Z-1||z===extent(x)+1?'x':'z'));
+   }
+   if(!flat&&rim&&ridge&&p.kind%2===0)put(x,y,z,edge);
+ }
+ // Malé sedlové vikýře jsou položené na souvislé střeše.
+ function dormer(x,z,dir){
+   const [dx,dz]=movements[dir];
+   const place=(u,v,k,m)=>put(x+u*dz-dx*k,top+v,z+u*dx-dz*k,m);
+   const side=dir===1||dir===3;
+   for(let k=0;k<=4;k++)for(let u=-2;u<=2;u++){
+     const px=x+u*dz-dx*k,pz=z+u*dx-dz*k;
+     const land=profile(px,pz),h=4-Math.abs(u);
+     if(!land||land.y>=top+h)continue;
+     const low=land.y-top;
+     for(let v=low;v<h;v++){
+       const pane=k===1&&u===0&&v<3;
+       const mat=k===0?edge:pane?glass:Math.abs(u)===1?log:material;
+       if(k||v===h-1&&Math.abs(u)===2)place(u,v,k,mat);
+     }
+     place(u,h,k,u===0?slab(edge):slope(k===0?edge:material,side?(u<0?2:0):(u<0?1:3)));
+     if(k===0&&Math.abs(u)<=1)place(u,h-1,0,edge);
+   }
+   for(const u of [-1,0,1]){
+     place(u,0,0,edge);place(u,1,0,u?log:glass);place(u,2,0,u?edge:glass);
+   }
+   place(0,0,-1,slab('spruce',true));
+ }
+ if(!flat&&starter&&dd>=9&&p.kind!==2&&p.kind!==4){
+   const z=Z+Math.floor(dd*.55);
+   dormer(right+1,z,1);
+ }else if(!flat&&!starter){
+   const sides=[[X,L-1],[R+1,right]];
+   for(const [a,b] of sides){
+     const n=b-a+1;
+     if(n>=6){
+       if(n>=13&&p.kind!==4){
+         dormer(a+3,front+1,2);dormer(b-3,front+1,2);
+       }else dormer(Math.floor((a+b)/2),front+1,2);
+     }
+   }
+   if(ww>18&&p.kind%2===0)dormer(X+Math.floor(ww*.6),Z-1,0);
+ }
+ if(p.chimney){
+  const x=starter?X+2:(offset===0?right-3:X+2),z=Z+Math.max(3,Math.floor(dd*.38));
+  const topRoof=profile(x,z).y,h=topRoof+(flat?2:3);
+  const stack=starter?'cobble':'brick';
+  const w=starter?0:1;
+  box(x,top,z,x+w,h,z,stack);
+  for(let dx=0;dx<=w;dx++){
+    put(x+dx,h-1,z,starter?'stonebrick':'basalt');
+    put(x+dx,h+1,z,slab('stonebrick'));
+  }
+ }
+}
+function finishLodge(g){
+ const {p,W,D,F,plan,put,at,box,rail}=g;
+ const {X,Z,ww,dd,wing,offset,length,entry,nose}=plan;
+ const starter=!wing,front=Z+dd-1,right=X+ww-1,L=X+offset,R=L+wing-1;
+ const log=starter?'oaklog':'beam',stone=starter?'cobble':'stonebrick',window=starter?'pane':'glass';
+ const edge=capWood(p),beam=starter?'spruce':'darkoak',floor=p.floor;
+ const balcony=!starter&&p.balcony&&F>1,porch=!starter||p.porch;
+ const radius=starter?2:3,flat=p.roofType==='flat';
+ const rand=randomizer(p.seed^404703);
+ // Rytmus sloupů, oken a říms se počítá samostatně pro každou stěnu.
+ function wall(a,b,z,dir,entryWall=false){
+   const [dx,dz]=movements[dir],side=dx!==0;
+   const place=(u,y,v,k)=>side?put(z+dx*v,y,u,k):put(u,y,z+dz*v,k);
+   const here=(u,y,v)=>side?at(z+dx*v,y,u):at(u,y,z+dz*v);
+   const width=b-a;
+   if(width<1)return;
+   const posts=new Set([a,b]);
+   const segment=(lo,hi)=>{
+     const bays=Math.max(1,Math.round((hi-lo)/(starter?4.7:5.1)));
+     for(let i=0;i<=bays;i++)posts.add(lo+Math.round(i*(hi-lo)/bays));
+   };
+   if(entryWall){segment(a,entry-1);segment(entry+1,b)}
+   else segment(a,b);
+   const ordered=[...posts].sort((a,b)=>a-b);
+   for(let f=0;f<F;f++){
+    const y=1+5*f;
+    for(let i=a;i<=b;i++){
+     if(entryWall&&i===entry&&(f===0||balcony&&f===F-1))continue;
+     const post=posts.has(i),corner=i===a||i===b;
+     const nearDoor=entryWall&&Math.abs(i-entry)<=radius;
+     const clear=!here(i,y+2,1)||here(i,y+2,1)==='glow';
+     const origin=here(i,y+1,0);
+     if(!origin||origin==='doorlower'||origin==='steps')continue;
+     if(!corner)place(i,y,0,f?log+(side?'z':'x'):stone);
+     for(let v=1;v<=4;v++)place(i,y+v,0,v===4?log+(side?'z':'x'):post?log:!f&&v===1?stone:p.wall);
+     if(!clear||nearDoor||!post)continue;
+     if(corner||!starter&&((i-a)%2||p.kind%2===0)){
+       const free=here(i,y+1,1);
+       if(f||!free||free==='hedge'){
+         for(let h=0;h<=4;h++)place(i,y+h,1,h<=1&&!f?stone:h===4?log+(side?'x':'z'):log);
+       }
+     }else{
+       place(i,y+4,1,log+(side?'x':'z'));
+       place(i,y+3,1,slope(beam,(dir+2)%4,true));
+     }
+    }
+    for(let j=1;j<ordered.length;j++){
+     const l=ordered[j-1],r=ordered[j];
+     if(entryWall&&l<=entry&&r>=entry||r-l<2)continue;
+     const mid=(l+r)/2;
+     const single=r-l<4||r-l===4&&(p.kind+j+dir)%2===0;
+     const low=single?Math.floor(mid):Math.ceil(mid-1),high=single?low:Math.floor(mid+1);
+     for(let u=low;u<=high;u++){
+       for(let v=2;v<=3;v++)place(u,y+v,0,window);
+       if(entryWall&&Math.abs(u-entry)<=radius||here(u,y+2,1))continue;
+       const foliage=dir!==0&&((j+f+dir+p.kind)%3===0||starter&&f===0||dir===2&&f===F-1);
+       if(foliage&&(!here(u,y+1,1)||here(u,y+1,1)==='hedge')){
+         place(u,y+1,1,(u-low)%3===1?'hedge':'flowering');
+         if(f>0)place(u,y,1,slab('spruce',true));
+       }else if(f||!here(u,y+1,1))place(u,y+1,1,slab(beam,true));
+       if(f===0&&F>1||F===1&&starter)place(u,y+4,1,slab(beam,true));
+     }
+     for(const u of [low-1,high+1]){
+       if(u<=l||u>=r||here(u,y+2,1)||entryWall&&Math.abs(u-entry)<=radius)continue;
+       place(u,y+2,1,'shutter'+dir);place(u,y+3,1,'shutter'+dir);
+     }
+    }
+   }
+ }
+ wall(X,right,Z,0);
+ wall(Z,wing&&L===X?nose:front,X,3);
+ wall(Z,wing&&R===right?nose:front,right,1);
+ if(wing){
+   if(L>X)wall(X,L-1,front,2);
+   if(R<right)wall(R+1,right,front,2);
+   wall(L,R,nose,2,true);
+ }else wall(X,right,nose,2,true);
+ const beamX=log+'x',beamZ=log+'z';
+ if(porch){
+   for(const sign of [-1,1]){
+    const x=entry+radius*sign;
+    put(x,1,nose+2,stone);
+    put(x,2,nose+2,stone);
+    box(x,3,nose+2,x,4,nose+2,log);
+    put(x,5,nose+2,beamZ);
+    put(x-sign,4,nose+2,slope(beam,sign===1?1:3,true));
+    if(!starter)put(entry+2*sign,4,nose+1,null);
+    put(entry+sign,4,balcony||flat?nose+1:nose+3,'pendant');
+    if(!starter)rail(x,2,nose+1);
+   }
+   box(entry-radius,5,nose+1,entry+radius,5,nose+1,beamX);
+   if(balcony){
+     const y=1+5*(F-1);
+     // Prodloužené sloupky nesou balkon i v případě třetího patra.
+     for(const s of [-1,1]){
+       const x=entry+3*s;
+       if(F>2)box(x,6,nose+2,x,y-1,nose+2,log);
+       box(x,y+1,nose+2,x,y+3,nose+2,log);
+       box(x,y+4,nose+1,x,y+4,nose+3,beamZ);
+       rail(x,y+1,nose+1);
+       put(x,y+1,nose+3,log);
+       put(x,y+2,nose+3,'lantern');
+       put(x-s,y+3,nose+3,slope(beam,s===1?1:3,true));
+     }
+     box(entry-3,y,nose+3,entry+3,y,nose+3,beamX);
+     for(const s of [-1,1]){
+       put(entry+2*s,y,nose+4,'flowering');
+       put(entry+s,y,nose+4,'hedge');
+       put(entry+2*s,y-1,nose+4,slab('spruce',true));
+       put(entry+s,y-1,nose+4,slab('spruce',true));
+     }
+     for(let dx=-2;dx<=2;dx++)rail(entry+dx,y+1,nose+3);
+     box(entry-2,y+4,nose+1,entry+2,y+4,nose+2,null);
+     box(entry-3,y+4,nose+3,entry+3,y+4,nose+3,beamX);
+     for(let dx=-3;dx<=3;dx++)for(let d=1;d<=3;d++){
+       if(d===1&&at(entry+dx,y+5,nose+1))continue;
+       put(entry+dx,y+5,nose+d,slab(beam));
+     }
+   }else{
+     // Kryté zápraží s nižším štítem, případně rovná stříška.
+     for(let j=1;j<=3;j++)for(let i=-radius;i<=radius;i++){
+       const rise=flat?0:Math.min(2,radius-Math.abs(i)),y=5+rise;
+       const x=entry+i,z=nose+j;
+       const roof=j===3?edge:p.roof;
+       if(j===3||j===2&&rise)put(x,5,z,rise?(j===3?beamX:floor):slope(roof,i<0?1:3));
+       if(rise>1)put(x,6,z,j===3?(i?log:'wood'):beam);
+       if(!flat)put(x,y,z,rise===2?slab(roof):slope(roof,i<0?1:3));
+       else put(x,5,z,j===3?slab(beam,true):beam);
+     }
+   }
+ }else{
+   box(entry-1,5,nose+1,entry+1,5,nose+1,beamX);
+   for(const sign of [-1,1])put(entry+sign,4,nose+1,'pendant');
+ }
+ // Cesta, předzahrádka a lem políčka zůstanou vně půdorysu.
+ for(let z=nose+3;z<D;z++)for(const dx of [-1,0,1]){
+   const x=entry+dx;
+   if(['trail','cobble'].includes(at(x,1,z)))put(x,1,z,rand(6)<(dx?2:4)?stone:'trail');
+ }
+ for(const s of [-1,1]){
+   const x=entry+s*(radius+1);
+   for(let d=2;d<=4;d++){
+     const z=nose+d;
+     if(at(x,1,z)==='grass'&&!at(x,2,z)&&rand(5)){
+       put(x,2,z,d===4?'flowering':'hedge');
+       if(d===2&&rand(2))put(x,3,z,'hedge');
+     }
+   }
+ }
+ if(starter){
+   for(const s of [-1,1]){
+     const x=s===-1?X-2:right+2;
+     for(let z=Z+1;z<=front;z++)if(at(x,1,z)==='grass'&&!at(x,2,z)&&rand(4)<2)put(x,2,z,rand(6)===0?'flowering':'hedge');
+   }
+ }
+ if(p.farm){
+  for(let z=nose+1;z<D;z++)for(let x=0;x<W;x++){
+   if(at(x,1,z)!==log||at(x,2,z))continue;
+   const near=(dx,dz)=>at(x+dx,1,z+dz)===log;
+   if((near(1,0)||near(-1,0))&&(near(0,1)||near(0,-1))){
+    put(x,2,z,log);
+    if(z===D-1)put(x,3,z,'lantern');
+   }else if(z===D-1)rail(x,2,z);
+  }
+ }
+}
+
+function towerCrown(g,cx,cz,h,r,peak,index,flag){
+ const {p,put,at,box}=g,base=p.wall,roof=p.roof;
+ const offset=r+1,cut=(a,b,n)=>Math.max(Math.abs(a),Math.abs(b))<=n&&Math.abs(a)+Math.abs(b)<=n*2-(n>=3?2:n===2?1:0);
+ // Kamenné konzoly a poloviční desky pod pochozím věncem věže.
+ for(let d=0;d<4;d++){
+   const [dx,dz]=movements[d];
+   for(let j=1-r;j<r;j++){
+     const x=cx+offset*dx+j*dz,z=cz+offset*dz+j*dx;
+     if(Math.abs(j)%2===(r-1)%2)put(x,h-1,z,slope('stonebrick',(d+2)%4,true));
+     put(x,h,z,peak?slab('slate',true):'stonebrick');
+   }
+ }
+ if(!peak){
+   for(let a=-offset;a<=offset;a++)for(let b=-offset;b<=offset;b++){
+     if(!cut(a,b,offset))continue;
+     const x=cx+a,z=cz+b;
+     if(!cut(a,b,r))put(x,h,z,'stonebrick');
+     if((Math.abs(a)===r&&Math.abs(b)<r||Math.abs(b)===r&&Math.abs(a)<r)&&(Math.abs(a)+Math.abs(b))%2===r%2){
+       put(x,h+3,z,slab('stonebrick'));
+     }
+   }
+   if(index>1)flag(cx,h+1,cz,2);
+   return;
+ }
+ // Kuželová střecha s temnými žebry a úzkou špičkou.
+ let y=h+1;
+ for(let n=offset;n>0;n--){
+   const height=n===1?2:n===2&&r>2?2:1;
+   for(let a=-n;a<=n;a++)for(let b=-n;b<=n;b++){
+     if(!cut(a,b,n)||n>1&&cut(a,b,n-2))continue;
+     const x=cx+a,z=cz+b;
+     const rim=Math.max(Math.abs(a),Math.abs(b))===n,point=Math.abs(a)+Math.abs(b)===n;
+     const dir=Math.abs(a)>Math.abs(b)?a>0?3:1:b>0?0:2;
+     const rib=point&&n>=2&&p.kind!==1;
+     const mat=n===offset||rib?'slate':roof;
+     if(n===1&&a&&b)put(x,y,z,slab('slate'));
+     else{
+       if(height>1)put(x,y,z,mat);
+       put(x,y+height-1,z,rim&&n>1?slope(mat,dir):mat);
+     }
+   }
+   y+=height;
+ }
+ box(cx,y,cz,cx,y+1,cz,'slate');
+ if(p.flags)flag(cx,y+2,cz,3);
+ else put(cx,y+2,cz,slab('slate'));
+}
+function keepRoof(g,flag){
+ const {p,F,plan,put,at,box}=g;
+ const {X,Z,wide,deep}=plan,x2=X+wide-1,z2=Z+deep-1;
+ const top=5*F+1,center=X+Math.floor(wide/2),cz=Z+Math.floor(deep/2),roof=p.roof;
+ const flat=p.roofType==='flat'||p.roofType==='auto'&&p.kind===2;
+ // Převislá římsa s podpěrami pod okrajem střechy.
+ for(let z=Z;z<=z2;z++){
+   for(const [x,dir] of [[X-1,1],[x2+1,3]]){
+    if((z-Z)%3===0||z===z2)put(x,top-1,z,slope('stonebrick',dir,true));
+   }
+ }
+ if(flat){
+   box(X,top,Z,x2,top,z2,roof);
+   for(let x=X;x<=x2;x++)for(let z=Z;z<=z2;z++)if(x===X||x===x2||z===Z||z===z2){
+     put(x,top+1,z,p.wall);
+     if((x+z)%2===0||(x===X||x===x2)&&(z===Z||z===z2)){
+       put(x,top+2,z,p.wall);put(x,top+3,z,slab('stonebrick'));
+     }
+   }
+   flag(center,top+1,cz,4);
+   return;
+ }
+ // Valba se zvedá po okrajích. Na hřebeni je úzká lucerna s vlajkovým stožárem.
+ let high=top;
+ const layers=Math.floor((deep+1)/2);
+ const inset=n=>Math.min(Math.floor((wide-3)/2),Math.floor(n*.72));
+ for(let n=0;n<=layers;n++){
+   const a=X-1+inset(n),b=x2+1-inset(n),l=Z-1+n,r=z2+1-n,y=top+n+1;
+   for(let x=a;x<=b;x++)for(let z=l;z<=r;z++){
+     const side=x===a||x===b,edge=z===l||z===r;
+     if(!side&&!edge&&n!==layers&&x>a+1&&x<b-1&&z>l+1&&z<r-1)continue;
+     const dir=edge?z===l?2:0:x===a?1:3;
+     const m=n===0||edge&&side||n===layers?'slate':roof;
+     put(x,y,z,n<layers&&(edge||side)?slope(m,dir):m);
+   }
+   high=y;
+ }
+ const windows=wide>=11?[X+2,x2-2]:[center];
+ for(const x of windows)for(const dir of [-1,1]){
+   const z=dir<0?Z:z2;
+   if(x<=X+1||x>=x2-1)continue;
+   for(let a=-1;a<=1;a++){
+     const px=x+a;
+     for(let j=0;j<=2;j++){
+       const pz=z-dir*j;
+       for(let v=j+2;v<5-Math.abs(a);v++)put(px,top+v,pz,a===0&&j===0&&v<4?'glass':a===0?'stonebrick':'basalt');
+       put(px,top+5-Math.abs(a),pz,a===0?slab('slate'):slope('slate',a<0?1:3));
+     }
+     put(px,top+1,z+dir,'stonebrick');
+     put(px,top+4-Math.abs(a),z+dir,a?slope('slate',a<0?1:3):'slate');
+     put(px,top+2,z+dir,a?'stonebrick':'glass');
+     if(!a)put(px,top+3,z+dir,'glass');
+   }
+ }
+ if(wide>=11&&F>1&&p.kind!==4){
+   const b=high+1;
+   for(let u=-1;u<=1;u++)for(let v=-1;v<=1;v++){
+     const x=center+u,z=cz+v;
+     put(x,b-1,z,'slate');
+     put(x,b,z,'stonebrick');
+     put(x,b+1,z,u&&v?'stonebrick':'glow');
+     put(x,b+2,z,'basalt');
+   }
+   for(let n=2;n>=0;n--)for(let u=-n;u<=n;u++)for(let v=-n;v<=n;v++){
+     if(n===2&&Math.abs(u)+Math.abs(v)===4)continue;
+     const d=Math.abs(u)>Math.abs(v)?u>0?3:1:v>0?0:2;
+     put(center+u,b+5-n,cz+v,n===2?slope('slate',d):n?roof:'slate');
+   }
+   high=b+5;
+ }
+ flag(center,high+1,cz,4);
+}
+function finishCastle(g){
+ const {p,W,D,F,plan,put,at,box,rail}=g;
+ const {X,Z,c,r,wide,deep,mid,heights}=plan;
+ const right=W-1-c,front=D-1-c,x2=X+wide-1,z2=Z+deep-1,center=X+Math.floor(wide/2);
+ const wall=p.wall,dark=wall==='cobble'?'stonebrick':'basalt',edge='stonebrick',cloth=p.flagColor||'crimson';
+ // Jednotlivé úseky hradeb. Konzoly jsou jen na vnější straně.
+ function parapet(x,z,d,along){
+   const [dx,dz]=movements[d],a=x+dx,b=z+dz;
+   if(at(x,8,z))put(x,9,z,slab(edge));
+   if(along%5===0){
+     put(a,2,b,dark);put(a,3,b,edge);
+     put(a,5,b,slope(edge,(d+2)%4,true));
+     put(a,6,b,dark);
+   }else if(!at(a,6,b)){
+     put(a,6,b,along%5===2?edge:slab(edge,true));
+     if(along%5===2)put(a,5,b,'pendant');
+   }
+ }
+ for(let x=c+r+2;x<=right-r-2;x++){
+   parapet(x,c,0,x-c);
+   if(Math.abs(x-mid)>4)parapet(x,front,2,x-c);
+ }
+ for(let z=c+r+2;z<=front-r-2;z++){
+   parapet(c,z,3,z-c);parapet(right,z,1,z-c);
+ }
+ // Vnější strany nárožních věží mají sokly, opěráky a střílny.
+ let id=0;
+ for(const cz of [c,front])for(const cx of [c,right]){
+   const h=heights[id++];
+   for(const dir of [cx===c?3:1,cz===c?0:2]){
+     const [dx,dz]=movements[dir];
+     for(let u=-r+1;u<r;u++){
+       const x=cx+dx*(r+1)+dz*u,z=cz+dz*(r+1)+dx*u;
+       if(Math.abs(u)===r-1){
+         box(x,2,z,x,3,z,dark);
+         box(x,4,z,x,h-2,z,wall);
+         put(x,6,z,'stonebrick');
+         put(x,h-1,z,slope(edge,(dir+2)%4,true));
+       }else{
+         put(x,2,z,slope(edge,(dir+2)%4));
+         if(u===0){
+           put(x,3,z,slab(edge,true));
+           put(x,6,z,edge);
+           put(x,5,z,'pendant');
+           if(h>=11)put(x,9,z,slope(edge,(dir+2)%4,true));
+         }
+       }
+     }
+   }
+ }
+ // Průjezd se třemi bloky šířky. Oba pilíře vystupují před líc zdi.
+ for(let i=-3;i<=3;i++){
+   const x=mid+i,a=Math.abs(i);
+   const z=front+2;
+   if(a===3){
+     box(x,2,z,x,10,z,wall);
+     for(const y of [2,3,7,10])put(x,y,z,dark);
+     put(x,8,z,'slit');put(x,9,z,'slit');
+     box(x,9,front,x,10,front+1,wall);
+     for(let dz=0;dz<=2;dz++){
+       put(x,11,front+dz,edge);
+       if(dz!==1)put(x,12,front+dz,slab(edge));
+     }
+     if(p.flags){
+       box(x,5,z+1,x,9,z+1,cloth);
+       put(x,7,z+1,'gold');
+       put(x,10,z+1,'beamz');
+     }
+   }else if(a===2){
+     box(x,2,z,x,5,z,edge);
+     put(x,2,z,'slate');put(x,5,z,'stone');
+     for(let v=2;v<6;v++)put(x,v,z-1,'beam');
+     put(x,6,z,'slate');
+     put(x,7,z,slope(edge,i<0?1:3));
+     box(x,8,z,x,9,z,wall);
+     put(x,10,z,slab(edge));
+     put(x,5,z+1,'beamz');put(x,4,z+1,'pendant');
+   }else{
+     const y=a===1?6:7;
+     if(i!==0){
+       put(x,5,z,slope('slate',i<0?3:1,true));
+       put(x,5,z-1,slope('darkoak',i<0?3:1,true));
+     }
+     put(x,y,z,a===1?'slate':'chalk');
+     put(x,7,z,a===1?edge:'chalk');
+     put(x,8,z,wall);put(x,9,z,edge);
+     put(x,10,z,i===0?wall:slab(edge));
+     if(i===0)put(x,11,z,slab(edge));
+     if(p.flags){
+       put(x,9,z+1,'beamx');put(x,8,z+1,i===0?'gold':cloth);
+       if(i===0)put(x,7,z+1,cloth);
+     }
+   }
+ }
+ if(p.moat){
+   for(const x of [mid-2,mid+2]){
+     for(let z=front+2;z<D;z++){
+       put(x,1,z,'beamz');
+       if(z>front+2&&z<D-1)rail(x,2,z);
+     }
+     put(x,3,front+2,'beam');
+     put(x,3,D-1,'lantern');
+   }
+ }
+ for(let f=0;f<F;f++){
+   const y=f*5+1;
+   for(const [sx,d] of [[X-1,1],[x2+1,3]]){
+     for(let z=Z;z<=z2;z++){
+       const block=at(sx+(d===1?1:-1),y+2,z);
+       if(at(sx,y+2,z)&&!['hedge','pine'].includes(at(sx,y+2,z)))continue;
+       if(z===Z||z===z2||(z-Z)%4===0){
+         if(!at(sx,y+1,z)||at(sx,y+1,z)==='hedge'){
+           put(sx,y+1,z,dark);put(sx,y+2,z,wall);put(sx,y+3,z,wall);
+           put(sx,y+4,z,slope(edge,d,true));
+         }
+       }else if(block==='glass'||block==='window'){
+         put(sx,y+1,z,slab(edge,true));
+         put(sx,y+4,z,slab(edge,true));
+       }
+     }
+   }
+   for(const dir of [-1,1]){
+     const z=dir===1?z2:Z;
+     for(let x=X;x<=x2;x++){
+       if(f===0&&dir===1&&Math.abs(x-center)<=2)continue;
+       const block=at(x,y+2,z);
+       if(at(x,y+2,z+dir)===cloth||at(x,y+2,z+dir)==='gold')continue;
+       if(block==='glass'||block==='window'){
+         put(x,y+1,z+dir,slab(edge,true));
+         put(x,y+4,z+dir,slope(edge,dir===1?0:2,true));
+       }else if(x===X||x===x2||(x-X)%4===0)put(x,y+4,z+dir,dark);
+     }
+   }
+ }
+ for(const s of [-1,1]){
+   put(center+2*s,5,z2+2,'beamz');
+   put(center+2*s,4,z2+2,'pendant');
+   put(center+s,4,z2+1,slope(edge,s===1?1:3,true));
+ }
+}
+
 // Vlastní pixelové povrchy. Malba je deterministická a nezávisí na návrhu.
 const textureMode={value:'pixel',revision:0,pack:null,label:''};
 const rawTiles=new Map(),paintTiles=new Map();
@@ -864,6 +1485,7 @@ function surfaceSheet(n){
   const c=document.createElement('canvas');c.width=n;c.height=n;return c;
 }
 function makeTile(key,up){
+  key=materials[key].base||key;
   const m=materials[key],type=m.texture;
   let c=m.c;
   const seed=Array.from(key).reduce((a,ch)=>Math.imul(a,31)+ch.charCodeAt(0)|0,1049);
@@ -974,6 +1596,11 @@ function makeTile(key,up){
       const x=dice(16),y=dice(16),col=shift(c,jitter(24));
       rectangle(x,y,2,2,col);ink(x,y,shift(col,18));ink(x+1,y+2,shift(col,-25));
     }
+    if(key==='flowering')for(const [x,y] of [[3,5],[11,2],[9,12],[0,13],[15,8]]){
+      rectangle(x-1,y,4,2,0xd9518c);
+      rectangle(x,y-1,2,4,0xfa98b0);
+      ink(x,y,0xffdb79);ink(x+1,y+1,0x972d66);
+    }
   }else if(type==='glass'){
     const glint=key==='slit'?26:54;
     all((x,y)=>shift(c,Math.floor((x-y)*.65)-8));
@@ -1021,6 +1648,7 @@ function makeTile(key,up){
   return {n:16,bytes};
 }
 function texName(k,top){
+  k=materials[k].base||k;
   const m=materials[k],base=m.id.slice(10).split('[')[0];
   const special={
     grass:top?'grass_block_top':'grass_block_side',steps:'oak_planks',water:'water_still',
@@ -1032,6 +1660,7 @@ function texName(k,top){
 }
 const texNames=new Set([...Object.keys(materials).flatMap(k=>[texName(k,false),texName(k,true)]),'grass_block_side_overlay']);
 function tileBase(k,top){
+  k=materials[k].base||k;
   const source=textureMode.value==='custom'?textureMode.pack:null;
   const name=texName(k,top),id=k+'_'+name;
   if(rawTiles.has(id))return rawTiles.get(id);
@@ -1062,6 +1691,7 @@ function tileBase(k,top){
 }
 // Varianty jasu se sdílejí mezi všemi kostkami, i při otáčení náhledu.
 function tileAt(k,top,light){
+  k=materials[k].base||k;
   const level=clamp(Math.round(light*16),4,22),id=k+'-'+(top?1:0)+'-'+level;
   let tile=paintTiles.get(id);
   if(tile)return tile;
@@ -1179,6 +1809,7 @@ function tint(c,q){
   shadeCache.set(k,out);return out;
 }
 function hash(x,y,z){return Math.imul(x*367+y*67+z*229,2654435761)>>>0}
+function openFace(k){return !k||!!materials[k].parts}
 function visible(b,sx,sz,cut){
   const tag=[sx,sz,cut].join('/');
   if(b.cache?.tag===tag)return b.cache.list;
@@ -1186,8 +1817,8 @@ function visible(b,sx,sz,cut){
   for(const [key,k] of blocks){
     const y=Math.floor(key/(W*D));if(y>cut)continue;
     const x=key%W,z=Math.floor(key/W)%D;
-    const tx=!sample(x+sx,y,z),tz=!sample(x,y,z+sz),ty=y===cut||!at(x,y+1,z);
-    if(!tx&&!tz&&!ty)continue;
+    const tx=openFace(sample(x+sx,y,z)),tz=openFace(sample(x,y,z+sz)),ty=openFace(sample(x,y+1,z));
+    if(!tx&&!tz&&!ty&&!materials[k].parts)continue;
     const m=materials[k],t=m.texture,h=hash(x,y,z);
     let hi=1;
     if(ty&&cut>=b.H&&t!=='light'){
@@ -1256,7 +1887,7 @@ function draw(canvas,b,v,small=false,fast=false){
     ctx.imageSmoothingQuality='low';
   }
   const detail=!fast&&!small&&size>6;
-  function paint(o,x,y,dx,dy,ex,ey,lit,top,axis){
+  function paint(o,x,y,dx,dy,ex,ey,lit,top,axis,crop=null){
     const t=o.t,ink=top?o.c:dark[t]||o.c;
     const f=t==='light'?1.13:o.noise*lit;
     const color=ink;
@@ -1266,10 +1897,15 @@ function draw(canvas,b,v,small=false,fast=false){
       // Afinní mapování každé stěny zachovává měřítko 1 dlaždice na 1 blok.
       // Při pohledu z opačné strany zůstává dřevo svislé a dveře mají správný směr.
       if(!top&&(axis===0?sx>0:sz<0)){x+=dx;y+=dy;dx=-dx;dy=-dy}
-      const tile=tileAt(o.k,top,q);
+      const ax=materials[o.k].axis;
+      const tile=tileAt(o.k,ax?(!top&&ax===(axis===0?'x':'z')):top,q);
       const bleed=Math.min(.22,.42/Math.max(1,unit));
       ctx.setTransform(dx*dpr,dy*dpr,ex*dpr,ey*dpr,x*dpr,y*dpr);
-      ctx.drawImage(tile,-bleed,-bleed,1+2*bleed,1+2*bleed);
+      if(crop){
+        const [u,v,w,h]=crop,n=tile.width;
+        const bu=bleed/Math.max(.4,w),bv=bleed/Math.max(.4,h);
+        ctx.drawImage(tile,u*n,v*n,w*n,h*n,-bu,-bv,1+2*bu,1+2*bv);
+      }else ctx.drawImage(tile,-bleed,-bleed,1+2*bleed,1+2*bleed);
       if(v.wire){
         ctx.setTransform(dpr,0,0,dpr,0,0);
         ctx.strokeStyle='rgba(8,16,24,.75)';ctx.lineWidth=.85;
@@ -1311,6 +1947,18 @@ function draw(canvas,b,v,small=false,fast=false){
   for(const o of blocks){
     const x=ox+o.x*ux+o.z*vx,y=oy+o.x*uy+o.z*vy-(o.y+1)*hh;
     if(x<-2*size||x>w+2*size||y<-3*size||y>h+2*size)continue;
+    const parts=materials[o.k].parts;
+    if(parts){
+      for(const [x0,h0,z0,x1,h1,z1,material] of parts){
+        const item=material?{...o,k:material,t:materials[material].texture,c:materials[material].c}:o;
+        const dx=x1-x0,dz=z1-z0,dh=h1-h0;
+        const xx=x+x0*ux+z0*vx,yy=y+x0*uy+z0*vy+(1-h1)*hh;
+        if(!overhead&&(o.tx||(sx===1?x1<1:x0>0)))paint(item,xx+(sx>0?ux*dx:0),yy+(sx>0?uy*dx:0),vx*dz,vy*dz,0,hh*dh,(sx>0?.69:.91)*(o.lightX||1),false,0,[sx>0?1-z1:z0,1-h1,dz,dh]);
+        if(!overhead&&(o.tz||(sz===1?z1<1:z0>0)))paint(item,xx+(sz>0?vx*dz:0),yy+(sz>0?vy*dz:0),ux*dx,uy*dx,0,hh*dh,(sz>0?.94:.76)*(o.lightZ||1),false,1,[sz<0?1-x1:x0,1-h1,dx,dh]);
+        if(o.ty||h1<1)paint(item,xx,yy,ux*dx,uy*dx,vx*dz,vy*dz,1.08*o.hi,true,0,[x0,z0,dx,dz]);
+      }
+      continue;
+    }
     if(o.tx&&!overhead)paint(o,x+(sx>0?ux:0),y+(sx>0?uy:0),vx,vy,0,hh,(sx>0?.69:.91)*o.lightX,false,0);
     if(o.tz&&!overhead)paint(o,x+(sz>0?vx:0),y+(sz>0?vy:0),ux,uy,0,hh,(sz>0?.94:.76)*o.lightZ,false,1);
     if(o.ty)paint(o,x,y,ux,uy,vx,vy,1.085*o.hi,true,0);
@@ -1362,6 +2010,7 @@ async function download(model){
 
 const $=id=>document.getElementById(id);
 const symbols={
+  facade:'M3 20h18M5 20V9M19 20V9M2 9l10-6 10 6H2ZM9 13h6v7H9z',
   castle:'M3 21V5h3v3h3V5h2v7h2V5h2v3h3V5h3v16H3Zm7 0v-4a2 2 0 0 1 4 0v4',
   house:'m3 10 9-7 9 7v11h-7v-7h-4v7H3z',flag:'M5 22V3m0 1c5-4 9 4 15 0v10c-6 4-10-4-15 0',
   leaf:'M4 20 15 9M6 17c-6-12 9-10 14-14 1 13-4 19-14 14Z',
@@ -1400,14 +2049,14 @@ for(const [k,[label,...list]] of Object.entries(choice)){
   row.appendChild(sel);$('choices').append(row);
   sel.onchange=()=>edit({[k]:sel.value});
 }
-const localKey='buildhub.0.5.variants';
+const localKey='buildhub.0.7.variants';
 const baseVariants=[
  {...preset('castle'),kind:0,seed:2312791},{...preset('survival'),kind:1,seed:22749821},
  {...preset('starter'),kind:0,seed:782304},{...preset('castle'),kind:2,seed:573810,moat:false,roof:'brick',flagColor:'royal',f:2}
 ].map((x,i)=>({...x,id:4-i}));
 function restore(){
   try{
-    const data=JSON.parse(localStorage.getItem(localKey));
+    const data=JSON.parse(localStorage.getItem(localKey)||localStorage.getItem("buildhub.0.5.variants"));
     const int=(k,min,max)=>Number.isInteger(k)&&k>=min&&k<=max;
     if(data&&Array.isArray(data.items)&&data.items.length>0&&data.items.length<=10&&data.items.every(p=>
       Object.hasOwn(titles,p.style)&&int(p.id,1,1e9)&&int(p.seed,0,4294967295)&&int(p.kind,0,5)&&int(p.w,15,47)&&int(p.d,15,45)&&int(p.f,1,3)&&fit(p).w===p.w&&fit(p).d===p.d&&fit(p).f===p.f&&
@@ -1418,6 +2067,7 @@ function restore(){
   return {items:baseVariants,active:4};
 }
 const saved=restore();
+for(const v of saved.items)if(isSurvival(v.style)&&v.details!==false)v.details=true;
 let variants=saved.items,state=variants.find(p=>p.id===saved.active)||variants[0],model,view=defaultView(),timer;
 function persist(){try{localStorage.setItem(localKey,JSON.stringify({active:state.id,items:variants}))}catch{}}
 function notifyUser(msg){$('toast').hidden=false;$('toast').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3200)}
@@ -1433,7 +2083,7 @@ function sync(){
   document.querySelectorAll('[data-style]').forEach(x=>x.hidden=isSurvival(x.dataset.style)!==!!cfg);
   document.querySelectorAll('[data-f]').forEach(x=>x.hidden=+x.dataset.f>f);
   $('flagColor').parentNode.hidden=!castle||!state.flags;
-  const features=cfg?cfg.features.map(x=>x[0]):['pool','garage','balcony'];
+  const features=cfg?['details',...cfg.features.map(x=>x[0])]:['pool','garage','balcony'];
   document.querySelectorAll('.features button').forEach(x=>{
     x.hidden=!features.includes(x.id);pressed(x,state[x.id]);
   });
@@ -1548,7 +2198,7 @@ function interpret(text,current){
   if(/jedno patro|prizem|bungal|jednopodlaz|one[- ]store?y|(?:1|one)\s*(?:floor|patro|podlazi)/.test(v))out.f=1;
   else if(/tri patr|tremi patr|tripatr|tri podlaz|3\s*(pat|podl|floor|stor)|three[- ](floor|stor)|tremi podlaz|tripodlaz/.test(v))out.f=3;
   else if(/dve patr|dvema patr|dvoupatr|dve podlaz|dvoupodlaz|2\s*(pat|podl|floor|stor)|two[- ](floor|stor)|dvema podlaz/.test(v))out.f=2;
-  for(const [k,re] of [['pool',/bazen|pool/],['garage',/garaz|garage/],['balcony',/balkon|balcon|teras/],['moat',/prikop|moat|mostem/],['flags',/prapor|vlaj|flag/],['turrets',/spicat|kuzelov|spire/],['porch',/zaprazi|porch/],['chimney',/komin|chimney/],['farm',/polick|pole\b|farm|pol[iem]\b|zah[o|r]n/]]){
+  for(const [k,re] of [['details',/detail|zdoben/],['pool',/bazen|pool/],['garage',/garaz|garage/],['balcony',/balkon|balcon|teras/],['moat',/prikop|moat|mostem/],['flags',/prapor|vlaj|flag/],['turrets',/spicat|kuzelov|spire/],['porch',/zaprazi|porch/],['chimney',/komin|chimney/],['farm',/polick|pole\b|farm|pol[iem]\b|zah[o|r]n/]]){
     const m=v.match(re);
     if(m)out[k]=!/(?:bez|zadn[eyao]|no|without|nechci)\s+(?:(?:bazenu|garaze|balkonu|pool|garage|balcony|prikopu|praporu|vlajek|kominu|policka|moat|flags|chimney|farm)\s+(?:a |ani |and |or )?)?$/.test(v.slice(0,m.index));
   }
@@ -1586,7 +2236,7 @@ document.querySelectorAll('[data-family]').forEach(btn=>btn.onclick=()=>{
   const desired=btn.dataset.family==='new';
   if(desired!==isSurvival(state.style))selectStyle(variants.find(p=>isSurvival(p.style)===desired)?.style||(desired?'castle':'modern'));
 });
-for(const k of ['pool','garage','balcony','moat','flags','turrets','farm','porch','chimney'])$(k).onclick=()=>edit({[k]:!state[k]});
+for(const k of ['pool','garage','balcony','moat','flags','turrets','farm','porch','chimney','details'])$(k).onclick=()=>edit({[k]:!state[k]});
 for(const k of ['w','d'])$(k).oninput=()=>edit({[k]:+$(k).value});
 document.querySelectorAll('[data-f]').forEach(btn=>btn.onclick=()=>edit({f:+btn.dataset.f}));
 $('reset').onclick=()=>{view=defaultView();$('prompt').value='';edit(preset(state.style));notifyUser('Výchozí nastavení obnoveno.')};
@@ -1602,7 +2252,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dialog').open)c
 function modal(title,html){$('modalTitle').textContent=title;$('modalContent').innerHTML=html;$('dialog').showModal()}
 $('dismiss').onclick=()=>$('dialog').close();
 $('dialog').onclick=e=>{if(e.target!==$('dialog'))return;const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('dialog').close()};
-function showHelp(){modal('Textové zadání','<p>Popiš styl, šířku a hloubku pozemku, počet podlaží, střechu nebo doplňky.</p><p><b>Hrad 41 × 37, tři podlaží, s příkopem a modrými prapory.</b></p><p>Starter Base má pozemek 15–27 × 15–25 a nejvýš 2 podlaží. Survival House využívá 23–41 × 21–37 bloků a hrad 29–47 × 29–45. Palác i větší domy mají až 3 podlaží. Hodnoty mimo rozsah se upraví na nejbližší povolenou.</p><p>Generátor čte česká a anglická klíčová slova přímo v prohlížeči. Nezadané parametry přebírá z editoru. Nepoužívá externí AI.</p>')}
+function showHelp(){modal('Textové zadání','<p>Popiš styl, šířku a hloubku pozemku, počet podlaží, střechu nebo doplňky.</p><p><b>Hrad 41 × 37, tři podlaží, s příkopem a modrými prapory.</b></p><p>V režimu Survival přidej „s detaily“ nebo „bez detailů“. Přepínač Detaily stavby mění i seznam bloků a export.</p><p>Starter Base má pozemek 15–27 × 15–25 a nejvýš 2 podlaží. Survival House využívá 23–41 × 21–37 bloků a hrad 29–47 × 29–45. Palác i větší domy mají až 3 podlaží. Hodnoty mimo rozsah se upraví na nejbližší povolenou.</p><p>Generátor čte česká a anglická klíčová slova přímo v prohlížeči. Nezadané parametry přebírá z editoru. Nepoužívá externí AI.</p>')}
 $('help').onclick=showHelp;
 $('openList').onclick=()=>{
   const stacks=(k,n)=>n>=64&&!['water','wheat','soil'].includes(k)?'<small>'+Math.floor(n/64)+' × 64'+(n%64?' + '+n%64:'')+'</small>':'';
