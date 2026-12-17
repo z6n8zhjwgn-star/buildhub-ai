@@ -10,7 +10,7 @@
 </head>
 <body>
 <div class="app">
-<header class="topbar"><div class="brand"><div class="brandmark">▦</div><div>BUILDHUB <span style="color:var(--accent)">AI</span><small>BLOCK • DESIGN • BUILD</small></div></div><div class="top-actions"><span class="pill">EARLY PROTOTYPE · v0.1</span><button id="resetBtn">Reset</button><button class="primary" id="exportBtn">↓ Export .schem</button></div></header>
+<header class="topbar"><div class="brand"><div class="brandmark">▦</div><div>BUILDHUB <span style="color:var(--accent)">AI</span><small>BLOCK • DESIGN • BUILD</small></div></div><div class="top-actions"><span class="pill">BUILD ENGINE · v0.2</span><button id="resetBtn">Reset</button><button class="primary" id="exportBtn">↓ Export .schem</button></div></header>
 <div class="layout">
 <aside class="sidebar">
  <div class="section"><p class="eyebrow">01 / AI ARCHITECT</p><h2>Popiš svou stavbu</h2><div class="field"><label for="prompt">Textové zadání <span class="hint">CZ / EN</span></label><textarea id="prompt" placeholder="Např. moderní vila, dvě patra, velká okna, plochá střecha a bazén..."></textarea></div><button class="primary" style="width:100%" id="promptBtn">✦ Navrhnout podle zadání</button><p class="hint" style="margin-top:8px">Prototyp zatím používá lokální interpretaci zadání, nikoli externí AI API.</p></div>
@@ -23,7 +23,7 @@
  <div class="section"><p class="eyebrow">04 / OUTPUT</p><div class="notice">Generátor vytváří blokovou geometrii, 3D náhled a Sponge Schematic v2 (.schem). Výstup otestuj v kompatibilní verzi WorldEditu.</div></div>
 </aside>
 <main class="workspace"><div class="workspace-head"><div><h1>3D BUILD EDITOR</h1><p><span class="statusdot"></span><span id="status">Připraveno · Modern Villa</span></p></div><div class="viewtools"><button id="homeView">⌂ Pohled</button><button id="wireBtn">◇ Drátěný</button></div></div><div class="viewport"><div id="scene"></div><div class="viewport-overlay"><span class="tag">JAVA EDITION</span><span class="tag">VOXEL PREVIEW</span></div><div class="viewport-help">Tažením otáčej · přibližuj dvěma prsty nebo kolečkem</div></div><div class="stats"><div class="stat"><strong id="blockCount">—</strong><span>POČET BLOKŮ</span></div><div class="stat"><strong id="dimensions">27 × 12 × 24</strong><span>ROZMĚRY</span></div><div class="stat"><strong id="materialsCount">—</strong><span>MATERIÁLY</span></div><div class="stat"><strong id="floorsStat">2</strong><span>POČET PATER</span></div></div><div class="footerline"><span>BUILDHUB AI · LOCAL BUILD ENGINE</span><span>Generování probíhá ve tvém prohlížeči</span></div></main>
-<aside class="rightbar"><div class="section"><p class="eyebrow">LIVE INSPECTOR</p><h2>Informace o stavbě</h2><div class="preview-card"><div style="font-size:12px;color:var(--muted)">AKTUÁLNÍ PROJEKT</div><strong style="display:block;font-size:17px;margin-top:5px" id="projectName">Modern Villa</strong><span class="hint">Procedurálně generovaná stavba</span></div><div class="eyebrow" style="margin-top:20px">POUŽITÉ MATERIÁLY</div><div id="materialList"></div><div class="action-stack"><button class="primary" id="exportSide">↓ Stáhnout .schem</button><button id="regenBtn">↻ Vygenerovat znovu</button></div></div><div class="section"><p class="eyebrow">O PROTOTYPU</p><p class="notice">BUILDHUB AI v0.1 je první lokální prototyp. Textové zadání zatím upravuje parametry pomocí jednoduchých pravidel. Plnohodnotný AI architekt, editace jednotlivých bloků a účty uživatelů jsou plánované další funkce.</p></div></aside>
+<aside class="rightbar"><div class="section"><p class="eyebrow">LIVE INSPECTOR</p><h2>Informace o stavbě</h2><div class="preview-card"><div style="font-size:12px;color:var(--muted)">AKTUÁLNÍ PROJEKT</div><strong style="display:block;font-size:17px;margin-top:5px" id="projectName">Modern Villa</strong><span class="hint">Procedurálně generovaná stavba</span></div><div class="eyebrow" style="margin-top:20px">POUŽITÉ MATERIÁLY</div><div id="materialList"></div><div class="action-stack"><button class="primary" id="exportSide">↓ Stáhnout .schem</button><button id="regenBtn">↻ Vygenerovat znovu</button></div></div><div class="section"><p class="eyebrow">O PROTOTYPU</p><p class="notice">BUILDHUB AI v0.2 používá rozšířený procedurální stavební engine. Textové zadání zatím interpretuje lokální pravidla; napojení na plnohodnotnou AI a editace jednotlivých bloků jsou další kroky.</p></div></aside>
 </div></div><div class="toast" id="toast"></div>
 <script>
 
@@ -38,64 +38,117 @@ function put(x,y,z,mat){if(x<0||z<0||y<0)return;building.set(key(x,y,z),mat)}
 function fill(x1,y1,z1,x2,y2,z2,mat){for(let y=y1;y<=y2;y++)for(let z=z1;z<=z2;z++)for(let x=x1;x<=x2;x++)put(x,y,z,mat)}
 function range(a,b){return Array.from({length:b-a+1},(_,i)=>a+i)}
 function generate(){
- const W=+ $('width').value,D=+$('depth').value,F=+$('floors').value,wall=mats[$('wallMat').value],roof=mats[$('roofMat').value],floor=mats[$('floorMat').value];
- const H=F*5+3;building=new Map();
- // Ground plane is deliberately omitted from export; the house is self-contained.
- const x0=3,z0=3,x1=W-4,z1=D-7;
- fill(x0,0,z0,x1,0,z1,mats.foundation);
+ const W=+$('width').value,D=+$('depth').value,F=+$('floors').value;
+ const wall=mats[$('wallMat').value],roof=mats[$('roofMat').value],floor=mats[$('floorMat').value];
+ const style=currentStyle;
+ building=new Map();
+ const x0=3,z0=3,x1=W-4,z1=D-5;
+ const midX=Math.floor((x0+x1)/2),midZ=Math.floor((z0+z1)/2);
+ const has=(id)=>$(id).classList.contains('active');
+ const box=(a,b,c,d,e,f,m)=>fill(a,b,c,d,e,f,m);
+ const frame=(a,b,c,d,e,f,m)=>{
+   for(let x=a;x<=d;x++){put(x,b,c,m);put(x,e,c,m);put(x,b,f,m);put(x,e,f,m)}
+   for(let z=c;z<=f;z++){put(a,b,z,m);put(d,b,z,m);put(a,e,z,m);put(d,e,z,m)}
+ };
+ // Base and entrance terrace
+ box(x0,0,z0,x1,0,z1,mats.foundation);
+ box(midX-3,0,0,midX+3,0,z0-1,mats.foundation);
+ // Pool deck is placed before the house so it reads as part of the site.
+ if(has('poolToggle')){
+   const px=Math.max(1,x0+4),pz=z1+3,pw=Math.min(9,W-px-1),pd=Math.min(5,D-pz-1);
+   if(pw>=4&&pd>=3){box(px,0,pz,px+pw-1,0,pz+pd-1,mats.quartzTrim);box(px+1,0,pz+1,px+pw-2,0,pz+pd-2,mats.water)}
+ }
+ // Main volume: each style has its own massing, not just a different label.
  for(let f=0;f<F;f++){
-  const base=1+f*5,top=base+3;
-  fill(x0+1,base,z0+1,x1-1,base,z1-1,floor);
-  for(let y=base+1;y<=top;y++){
-   for(let x=x0;x<=x1;x++){put(x,y,z0,wall);put(x,y,z1,wall)}
-   for(let z=z0+1;z<z1;z++){put(x0,y,z,wall);put(x1,y,z,wall)}
-  }
-  // front facade windows and entrance
-  for(let x=x0+3;x<=x1-3;x++)for(let y=base+1;y<=base+2;y++){
-   if((x>=x0+3&&x<=x0+6)||(x>=x1-6&&x<=x1-3))put(x,y,z0,mats.glass);
-   else if(x>=Math.floor((x0+x1)/2)-1&&x<=Math.floor((x0+x1)/2))building.delete(key(x,y,z0));
-  }
-  // side panoramic windows
-  for(let z=z0+4;z<=z1-4;z++)for(let y=base+1;y<=base+2;y++){if(z%5!==0){put(x0,y,z,mats.glass);put(x1,y,z,mats.glass)}}
-  // rear windows
-  for(let x=x0+4;x<=x1-4;x++)for(let y=base+1;y<=base+2;y++)if(x%4!==0)put(x,y,z1,mats.glass);
-  // internal partition, opening left for circulation
-  if(f===0){const mid=Math.floor((z0+z1)/2);for(let x=x0+3;x<=x1-3;x++)if(x%7!==0)put(x,base+1,mid,mats.quartzTrim)}
-  // stairs represented as oak stair-like stepped blocks between levels
-  if(f<F-1){for(let i=0;i<4;i++)put(x1-4-i,base+1+i,z1-4,mats.wood)}
-  // balcony on upper floor
-  if(f===F-1&&F>1&&$('balconyToggle').classList.contains('active')){
-   fill(x0+5,base,z0-3,x1-5,base,z0-1,mats.foundation);
-   for(let x=x0+5;x<=x1-5;x++)put(x,base+1,z0-1,mats.glass);
-  }
-  // floor roof slab
-  fill(x0-1,top+1,z0-1,x1+1,top+1,z1+1,roof);
+   const base=1+f*5,top=base+3;
+   let xa=x0,xb=x1,za=z0,zb=z1;
+   if(style==='box'&&f===F-1&&F>1){xa+=3;xb-=2;za+=2;}
+   if(style==='modern'&&f===F-1&&F>1){xa+=2;xb-=1;zb-=2;}
+   if(style==='cabin'){xa+=1;xb-=1;}
+   box(xa+1,base,za+1,xb-1,base,zb-1,floor);
+   // Exterior walls
+   for(let y=base+1;y<=top;y++){
+     for(let x=xa;x<=xb;x++){put(x,y,za,wall);put(x,y,zb,wall)}
+     for(let z=za+1;z<zb;z++){put(xa,y,z,wall);put(xb,y,z,wall)}
+   }
+   // Front glazing bands with solid piers between panes
+   const winY1=base+1,winY2=base+2;
+   for(let x=xa+2;x<=xb-2;x++){
+     const rel=x-(xa+2);
+     if(style==='cabin'){
+       if(rel%6===1||rel%6===2)for(let y=winY1;y<=winY2;y++)put(x,y,za,mats.glass);
+     }else if(style==='box'){
+       if(x<midX-2||x>midX+2)for(let y=winY1;y<=winY2;y++)put(x,y,za,mats.glass);
+     }else{
+       if(rel%7!==0)for(let y=winY1;y<=winY2;y++)put(x,y,za,mats.glass);
+     }
+   }
+   // Side windows, with a more panoramic modern facade.
+   for(let z=za+3;z<=zb-3;z++){
+     const useGlass=style==='modern'?z%4!==0:(style==='box'?z%5!==0:z%7===2||z%7===3);
+     if(useGlass)for(let y=winY1;y<=winY2;y++){put(xa,y,z,mats.glass);put(xb,y,z,mats.glass)}
+   }
+   // Entrance opening and door on ground floor.
+   if(f===0){
+     building.delete(key(midX,base+1,za));building.delete(key(midX,base+2,za));
+     put(midX,base+1,za,mats.door);
+     if(style!=='cabin'){put(midX+1,base+1,za,mats.glass);put(midX+1,base+2,za,mats.glass)}
+   }
+   // Decorative vertical timber fins.
+   if(style==='modern'||style==='cabin'){
+     const accent=style==='cabin'?mats.darkwood:mats.wood;
+     for(let y=base+1;y<=top;y++){
+       for(let x=xa+1;x<=xb-1;x+=(style==='cabin'?4:6))put(x,y,za-0,accent);
+     }
+   }
+   // Internal divider and a clear passage.
+   if(f===0){
+     const divider=midZ;
+     for(let x=xa+3;x<=xb-3;x++)if(Math.abs(x-midX)>1)put(x,base+1,divider,mats.quartzTrim);
+   }
+   // Floor-to-floor stair run, tucked against the rear side.
+   if(f<F-1){for(let i=0;i<4;i++)put(xb-4-i,base+1+i,zb-4,mats.wood)}
+   // Upper terrace / balcony.
+   if(f===F-1&&F>1&&has('balconyToggle')){
+     box(xa+4,base,za-3,xb-4,base,za-1,mats.foundation);
+     for(let x=xa+4;x<=xb-4;x++){put(x,base+1,za-1,mats.glass);put(x,base+2,za-1,mats.glass)}
+   }
+   // Intermediate ceiling slab or final roof.
+   box(xa-1,top+1,za-1,xb+1,top+1,zb+1,roof);
  }
- // roof parapet
  const roofY=1+F*5;
- for(let x=x0-1;x<=x1+1;x++){put(x,roofY+1,z0-1,roof);put(x,roofY+1,z1+1,roof)}
- for(let z=z0;z<=z1;z++){put(x0-1,roofY+1,z,roof);put(x1+1,roofY+1,z,roof)}
- // garage wing
- if($('garageToggle').classList.contains('active')){
-  const gx=Math.max(1,x0-7),gz=z0+3,gx2=x0-1,gz2=z0+12;
-  fill(gx,1,gz,gx2,1,gz2,mats.foundation);
-  for(let y=2;y<=4;y++){for(let x=gx;x<=gx2;x++){put(x,y,gz,wall);put(x,y,gz2,wall)}for(let z=gz;z<=gz2;z++)put(gx,y,z,wall)}
-  fill(gx,5,gz,gx2,5,gz2,roof);
-  for(let x=gx+1;x<gx2;x++)for(let y=2;y<=4;y++)building.delete(key(x,y,gz));
+ if(style==='cabin'){
+   // Gabled roof built in stepped layers; visibly distinct from flat roofs.
+   const half=Math.floor((z1-z0)/2);
+   for(let i=0;i<=half;i++){
+     const y=roofY+1+i;
+     box(x0-1,y,z0+i,x1+1,y,z1-i,roof);
+   }
+   for(let x=x0;x<=x1;x+=3){put(x,roofY+half+2,midZ,mats.darkwood)}
+ }else{
+   // Flat roof with parapet and a small rooftop detail.
+   for(let x=x0-1;x<=x1+1;x++){put(x,roofY+1,z0-1,roof);put(x,roofY+1,z1+1,roof)}
+   for(let z=z0;z<=z1;z++){put(x0-1,roofY+1,z,roof);put(x1+1,roofY+1,z,roof)}
+   if(style==='modern'){
+     box(x1-5,roofY+2,z0+3,x1-2,roofY+2,z0+6,mats.quartzTrim);
+     for(let x=x1-5;x<=x1-2;x++)for(let z=z0+3;z<=z0+6;z++)put(x,roofY+3,z,mats.glass);
+   }
  }
- // swimming pool and deck
- if($('poolToggle').classList.contains('active')){
-  const px=Math.max(1,x0+4),pz=z1+3,pw=Math.min(9,W-px-1),pd=Math.min(5,D-pz-1);
-  if(pw>=4&&pd>=3){fill(px,0,pz,px+pw-1,0,pz+pd-1,mats.quartzTrim);fill(px+1,0,pz+1,px+pw-2,0,pz+pd-2,mats.water);}
- }
- // path to entrance
- fill(Math.floor((x0+x1)/2)-1,0,0,Math.floor((x0+x1)/2)+1,0,z0-1,mats.foundation);
- // cabin style accents
- if(currentStyle==='cabin'){
-  for(let x=x0;x<=x1;x+=3){put(x,roofY+2,z0, mats.darkwood);put(x,roofY+2,z1,mats.darkwood)}
+ // Attached garage with an actual open vehicle bay.
+ if(has('garageToggle')){
+   const gx=Math.max(1,x0-8),gz=z0+3,gx2=x0-1,gz2=z0+13;
+   box(gx,1,gz,gx2,1,gz2,mats.foundation);
+   for(let y=2;y<=5;y++){
+     for(let x=gx;x<=gx2;x++){put(x,y,gz2,wall)}
+     for(let z=gz;z<=gz2;z++)put(gx,y,z,wall);
+   }
+   box(gx,6,gz,gx2,6,gz2,roof);
+   for(let x=gx+1;x<gx2;x++)for(let y=2;y<=4;y++)building.delete(key(x,y,gz));
+   for(let x=gx+1;x<gx2;x++)put(x,5,gz,mats.glass);
  }
  renderBuilding();updateStats();
 }
+
 function init3D(){
  const host=$('scene');
  canvas=document.createElement('canvas');canvas.style.width='100%';canvas.style.height='100%';canvas.style.display='block';canvas.style.touchAction='none';host.appendChild(canvas);ctx=canvas.getContext('2d');
@@ -131,7 +184,7 @@ function drawBuilding(){
 function renderBuilding(){drawBuilding()}
 function updateStats(){const counts=new Map();for(const m of building.values())counts.set(m,(counts.get(m)||0)+1);$('blockCount').textContent=building.size.toLocaleString('cs-CZ');$('dimensions').textContent=`${$('width').value} × ${Math.max(...[...building.keys()].map(k=>+k.split(',')[1]))+1} × ${$('depth').value}`;$('materialsCount').textContent=counts.size;$('floorsStat').textContent=$('floors').value;$('widthVal').textContent=$('width').value;$('depthVal').textContent=$('depth').value;$('floorsVal').textContent=$('floors').value;const list=$('materialList');list.innerHTML='';[...counts.entries()].sort((a,b)=>b[1]-a[1]).forEach(([m,n])=>{const def=Object.values(mats).find(v=>v===m);const row=document.createElement('div');row.className='material-row';row.innerHTML=`<span><i class="swatch" style="background:#${(def.color??0xaaa).toString(16).padStart(6,'0')}"></i>${def.name}</span><b>${n.toLocaleString('cs-CZ')}</b>`;list.appendChild(row)});}
 function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2800)}
-function promptGenerate(){const p=$('prompt').value.toLowerCase();if(/chata|cabin|horsk/.test(p))setStyle('cabin');else if(/minimal|jednoduch/.test(p))setStyle('box');else setStyle('modern');const w=p.match(/(\d{2})\s*[x×]\s*(\d{2})/);if(w){$('width').value=Math.max(17,Math.min(39,Math.round(+w[1]/2)*2+1));$('depth').value=Math.max(17,Math.min(35,+w[2]));}if(/jedno patro|přízemní|bungalov/.test(p))$('floors').value=1;else if(/tři patra|3 patra/.test(p))$('floors').value=3;else if(/dvě patra|2 patra|dvoupatrov/.test(p))$('floors').value=2;if(/bez bazénu|bez bazen/.test(p))$('poolToggle').classList.remove('active');else if(/bazén|bazen/.test(p))$('poolToggle').classList.add('active');if(/garáž|garaz/.test(p))$('garageToggle').classList.add('active');generate();$('projectName').textContent=currentStyle==='cabin'?'Mountain Cabin':currentStyle==='box'?'Minimal House':'Modern Villa';$('status').textContent='Návrh upraven podle textového zadání';toast('Návrh byl vygenerován podle zadaných parametrů.');}
+function promptGenerate(){const raw=$('prompt').value.toLowerCase();const p=raw.normalize('NFD').replace(/[\u0300-\u036f]/g,'');if(/chata|cabin|horsk|srub/.test(p))setStyle('cabin');else if(/minimal|jednoduch|kubus|hranaty/.test(p))setStyle('box');else setStyle('modern');const w=p.match(/(\d{2})\s*[x×]\s*(\d{2})/);if(w){$('width').value=Math.max(17,Math.min(39,Math.round(+w[1]/2)*2+1));$('depth').value=Math.max(17,Math.min(35,+w[2]));}if(/jedno patro|prizemni|bungalov|prizemi/.test(p))$('floors').value=1;else if(/tri patra|3 patra|tripatrov/.test(p))$('floors').value=3;else if(/dve patra|2 patra|dvoupatrov|dvoupatrova/.test(p))$('floors').value=2;if(/bez bazenu|bez poolu/.test(p))$('poolToggle').classList.remove('active');else if(/bazen|pool/.test(p))$('poolToggle').classList.add('active');if(/bez garaze/.test(p))$('garageToggle').classList.remove('active');else if(/garaz/.test(p))$('garageToggle').classList.add('active');if(/bez balkonu/.test(p))$('balconyToggle').classList.remove('active');else if(/balkon|terasa/.test(p))$('balconyToggle').classList.add('active');generate();$('projectName').textContent=currentStyle==='cabin'?'Mountain Cabin':currentStyle==='box'?'Minimal House':'Modern Villa';$('status').textContent='Návrh upraven podle textového zadání';toast('Návrh byl vygenerován podle zadaných parametrů.');}
 function setStyle(s){currentStyle=s;document.querySelectorAll('[data-style]').forEach(b=>b.classList.toggle('active',b.dataset.style===s));$('projectName').textContent=s==='cabin'?'Mountain Cabin':s==='box'?'Minimal House':'Modern Villa';}
 function varint(n){const a=[];do{let b=n&127;n>>>=7;if(n)b|=128;a.push(b)}while(n);return a}
 function u16(n){return [n>>8&255,n&255]}function i32(n){return [n>>>24&255,n>>>16&255,n>>>8&255,n&255]}function str(s){const b=new TextEncoder().encode(s);return [...u16(b.length),...b]}
